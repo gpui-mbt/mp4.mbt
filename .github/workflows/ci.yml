@@ -209,8 +209,8 @@ jobs:
             import * as tx from "./web/dist/transcode-core.js";
             const encoder = tx.webtranscode_create(640, 480, 1000000);
             if (tx.webtranscode_state(encoder) !== "ready") throw new Error("transcode state");
-            tx.webtranscode_finalize(encoder);
-            if (!tx.webtranscode_error_json(encoder).includes("sample entry")) throw new Error("transcode error");
+            if (tx.webtranscode_finalize(encoder) !== "") throw new Error("unexpected output");
+            if (!tx.webtranscode_error_json(encoder).includes("no samples have been added")) throw new Error("transcode error");
             console.log("web bundle smoke: ok");
           '
 
