@@ -185,6 +185,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Install Rust WebAssembly target
+        run: rustup target add wasm32-unknown-unknown --toolchain "$RUSTUP_TOOLCHAIN"
       - name: Set up MoonBit
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
@@ -217,6 +219,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Install Rust WebAssembly target
+        run: rustup target add wasm32-unknown-unknown --toolchain "$RUSTUP_TOOLCHAIN"
       - name: Set up MoonBit
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
@@ -232,8 +236,6 @@ jobs:
           key: cargo-${{ runner.os }}-${{ hashFiles('tools/lab-oracle/Cargo.lock') }}
           restore-keys: cargo-${{ runner.os }}-
       - name: Build bundle + wasm oracle
-        # rust-toolchain.toml (1.94.0 + wasm32-unknown-unknown target) is
-        # resolved inside tools/lab-oracle by rustup automatically.
         run: sh web/build.sh
       - name: Run diff lab over all manifest fixtures
         run: node web/run_lab.mjs
