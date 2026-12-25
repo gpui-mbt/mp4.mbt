@@ -21,6 +21,7 @@
 ///   }
 /// }
 /// ```
+#derive(Debug)
 pub(all) enum RootBox {
   /// `ftyp` ボックス（ファイルブランド）
   Ftyp(FtypBox)
@@ -38,7 +39,7 @@ pub(all) enum RootBox {
   Mfra(MfraBox)
   /// 上記以外のボックス（未知種別の受け皿）
   Unknown(UnknownBox)
-} derive(Debug)
+}
 
 ///|
 pub extend RootBox with Debug::{to_repr}

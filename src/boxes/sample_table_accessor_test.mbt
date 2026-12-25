@@ -566,7 +566,7 @@ test "accessor rejects an stts and stsz sample count mismatch" {
     @boxes.SampleTableAccessorError::InconsistentSampleCount(
       stts_sample_count~,
       other_box_type~,
-      other_sample_count~
+      other_sample_count~,
     ) => {
       inspect(stts_sample_count, content="1")
       inspect(other_box_type.to_string(), content="stsz")
@@ -595,7 +595,7 @@ test "accessor rejects an stts and ctts sample count mismatch" {
     @boxes.SampleTableAccessorError::InconsistentSampleCount(
       stts_sample_count~,
       other_box_type~,
-      other_sample_count~
+      other_sample_count~,
     ) => {
       inspect(stts_sample_count, content="2")
       inspect(other_box_type.to_string(), content="ctts")
@@ -624,7 +624,7 @@ test "accessor rejects an stts and stsc sample count mismatch" {
     @boxes.SampleTableAccessorError::InconsistentSampleCount(
       stts_sample_count~,
       other_box_type~,
-      other_sample_count~
+      other_sample_count~,
     ) => {
       inspect(stts_sample_count, content="2")
       inspect(other_box_type.to_string(), content="stsc")
@@ -673,7 +673,7 @@ test "accessor rejects a first chunk index other than one" {
   let error = accessor_error(stbl).unwrap()
   match error {
     @boxes.SampleTableAccessorError::FirstChunkIndexIsNotOne(
-      actual_chunk_index~
+      actual_chunk_index~,
     ) => inspect(actual_chunk_index.get(), content="2")
     _ => fail("FirstChunkIndexIsNotOne のはず")
   }
@@ -704,7 +704,7 @@ test "accessor rejects a missing sample entry reference" {
     @boxes.SampleTableAccessorError::MissingSampleEntry(
       stsc_entry_index~,
       sample_description_index~,
-      sample_entry_count~
+      sample_entry_count~,
     ) => {
       inspect(stsc_entry_index, content="0")
       inspect(sample_description_index.get(), content="2")
@@ -776,7 +776,7 @@ test "accessor rejects a last chunk index that is too large" {
   match error {
     @boxes.SampleTableAccessorError::LastChunkIndexIsTooLarge(
       max_chunk_index~,
-      last_chunk_index~
+      last_chunk_index~,
     ) => {
       inspect(max_chunk_index.get(), content="1")
       inspect(last_chunk_index.get(), content="2")
@@ -807,7 +807,7 @@ test "accessor rejects an stts sample count overflow" {
     @boxes.SampleTableAccessorError::SampleCountOverflow(
       box_type~,
       accumulated_sample_count~,
-      entry_sample_count~
+      entry_sample_count~,
     ) => {
       inspect(box_type.to_string(), content="stts")
       inspect(accumulated_sample_count, content="4294967295")
@@ -844,7 +844,7 @@ test "accessor rejects a ctts sample count overflow" {
     @boxes.SampleTableAccessorError::SampleCountOverflow(
       box_type~,
       accumulated_sample_count~,
-      entry_sample_count~
+      entry_sample_count~,
     ) => {
       inspect(box_type.to_string(), content="ctts")
       inspect(accumulated_sample_count, content="4294967295")
@@ -873,7 +873,7 @@ test "accessor rejects a fixed stsz offset overflow" {
     @boxes.SampleTableAccessorError::SampleDataOffsetOverflow(
       sample_index~,
       accumulated_offset~,
-      sample_data_size~
+      sample_data_size~,
     ) => {
       inspect(sample_index.get(), content="1")
       inspect(accumulated_offset, content="18446744073709551615")
@@ -902,7 +902,7 @@ test "accessor rejects a variable stsz offset overflow" {
     @boxes.SampleTableAccessorError::SampleDataOffsetOverflow(
       sample_index~,
       accumulated_offset~,
-      sample_data_size~
+      sample_data_size~,
     ) => {
       inspect(sample_index.get(), content="1")
       inspect(accumulated_offset, content="18446744073709551615")

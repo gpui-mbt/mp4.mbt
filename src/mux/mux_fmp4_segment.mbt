@@ -1,11 +1,12 @@
 ///|
 /// fMP4 segment muxer のオプション。
+#derive(Eq, Hash, Debug)
 pub struct SegmentMuxerOptions {
   /// ファイル作成時刻（UNIX 秒）
   creation_timestamp : UInt64
   /// 音声・映像・字幕のトラックメタデータ
   tracks : TrackMetadataOptions
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend SegmentMuxerOptions with Eq::{equal, not_equal}
@@ -54,12 +55,12 @@ priv struct ResolvedSegmentTrack {
 
 ///|
 /// fMP4 の init segment と media segment を生成する muxer。
-pub struct Fmp4SegmentMuxer {
-  priv mut tracks : Array[SegmentTrackEntry]
-  priv options : SegmentMuxerOptions
-  priv mut sequence_number : UInt32
-  priv mut media_bytes_written : UInt64
-  priv mut tfra_entries : Array[Array[TfraSegmentEntry]]
+struct Fmp4SegmentMuxer {
+  mut tracks : Array[SegmentTrackEntry]
+  options : SegmentMuxerOptions
+  mut sequence_number : UInt32
+  mut media_bytes_written : UInt64
+  mut tfra_entries : Array[Array[TfraSegmentEntry]]
 }
 
 ///|

@@ -31,6 +31,8 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mooncakes dependencies
+        run: moon update
       - name: Record toolchain versions
         run: moon version --all
       - name: moon check
@@ -49,6 +51,8 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mooncakes dependencies
+        run: moon update
       - name: Record toolchain versions
         run: moon version --all
       - name: moon test
@@ -63,6 +67,8 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mooncakes dependencies
+        run: moon update
       - name: Check formatting (no diff allowed)
         run: moon fmt --check
 
@@ -75,6 +81,8 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mooncakes dependencies
+        run: moon update
       - name: Regenerate .mbti and require no diff
         run: |
           moon info
@@ -105,6 +113,8 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mooncakes dependencies
+        run: moon update
       - name: Verify fixture hashes and golden determinism
         run: moon run tools/oracle/regenerate_fixtures.mbtx -- --check
       - name: Regenerate oracle case tables
@@ -155,6 +165,8 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mooncakes dependencies
+        run: moon update
       - name: Record toolchain versions
         run: moon version --all
       - name: Run demux example on checked-in fixtures
@@ -177,6 +189,8 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mooncakes dependencies
+        run: moon update
       - name: Build web demo bundle + static assets
         run: sh web/build.sh
       - name: Smoke-test the ESM bundle in Node
@@ -207,6 +221,8 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mooncakes dependencies
+        run: moon update
       - name: Cache cargo registry and git dependencies
         uses: actions/cache@v6
         with:

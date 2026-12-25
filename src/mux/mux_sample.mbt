@@ -1,11 +1,12 @@
 ///|
 /// トラック単位のメタデータ（`mdhd.language` / `hdlr.name`）。
+#derive(Eq, Hash, Debug)
 pub struct TrackMetadata {
   /// 言語コード（既定は `und`）
   language : @bytes.LanguageCode
   /// ハンドラー名（既定は空）
   name : @bytes.Utf8String
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend TrackMetadata with Eq::{equal, not_equal}
@@ -27,6 +28,7 @@ pub fn TrackMetadata::default() -> TrackMetadata {
 
 ///|
 /// 音声・映像・字幕のトラックメタデータをまとめた設定。
+#derive(Eq, Hash, Debug)
 pub struct TrackMetadataOptions {
   /// 音声トラック
   audio_track : TrackMetadata
@@ -34,7 +36,7 @@ pub struct TrackMetadataOptions {
   video_track : TrackMetadata
   /// 字幕トラック
   subtitle_track : TrackMetadata
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend TrackMetadataOptions with Eq::{equal, not_equal}
@@ -70,6 +72,7 @@ pub fn TrackMetadataOptions::for_kind(
 
 ///|
 /// マルチプレックス対象のサンプル。
+#derive(Eq, Debug)
 pub struct Sample {
   /// トラック種別
   track_kind : @bytes.TrackKind
@@ -87,7 +90,7 @@ pub struct Sample {
   data_offset : UInt64
   /// サンプルデータのサイズ
   data_size : UInt32
-} derive(Eq, Debug)
+}
 
 ///|
 /// 各フィールドを指定してサンプルを作る。

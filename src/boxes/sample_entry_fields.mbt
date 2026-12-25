@@ -5,6 +5,7 @@
 /// `SampleEntry`（SampleDescription）ヘッダーの
 /// `reserved(6) + data_reference_index` に続く、映像サンプルエントリーの
 /// 固定レイアウト部分（計 78 バイト）を読み書きする。
+#derive(Eq, Hash, Debug)
 pub struct VisualSampleEntryFields {
   /// データ参照インデックス（`dref` 内のエントリーを 1-based で指す）
   data_reference_index : @bytes.NonZeroU16
@@ -23,7 +24,7 @@ pub struct VisualSampleEntryFields {
   compressorname : Bytes
   /// 色深度（ビット数。24 は透明無しのカラー画像を意味する）
   depth : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend VisualSampleEntryFields with Eq::{equal, not_equal}
@@ -182,6 +183,7 @@ pub extend VisualSampleEntryFields with @bytes.Encode::{encode}
 ///
 /// `SampleEntry` ヘッダーに続く、音声サンプルエントリーの固定レイアウト部分
 /// （計 28 バイト）を読み書きする。
+#derive(Eq, Hash, Debug)
 pub struct AudioSampleEntryFields {
   /// データ参照インデックス（`dref` 内のエントリーを 1-based で指す）
   data_reference_index : @bytes.NonZeroU16
@@ -193,7 +195,7 @@ pub struct AudioSampleEntryFields {
   /// コーデックではコーデック固有のフィールド（例: [`DopsBox::input_sample_rate`]）
   /// を優先する
   samplerate : @bytes.FixedPointNumber
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend AudioSampleEntryFields with Eq::{equal, not_equal}

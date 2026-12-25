@@ -44,6 +44,7 @@ fn encode_vp_sample_entry(
 /// (親: [`StsdBox`])。上流 `Vp08Box` に対応する。
 ///
 /// VP8 用のサンプルエントリー。`vpcC` ボックスを必須の子として持つ。
+#derive(Eq, Hash, Debug)
 pub struct Vp08Box {
   /// 映像系サンプルエントリー共通フィールド
   visual : VisualSampleEntryFields
@@ -51,7 +52,7 @@ pub struct Vp08Box {
   vpcc_box : VpccBox
   /// 上記のいずれにも該当しなかった子ボックス群（未知の box_type を含む）
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Vp08Box with Eq::{equal, not_equal}
@@ -137,6 +138,7 @@ pub extend Vp08Box with @box.BaseBox::{box_type, is_unknown_box, children}
 /// (親: [`StsdBox`])。上流 `Vp09Box` に対応する。
 ///
 /// VP9 用のサンプルエントリー。`vpcC` ボックスを必須の子として持つ。
+#derive(Eq, Hash, Debug)
 pub struct Vp09Box {
   /// 映像系サンプルエントリー共通フィールド
   visual : VisualSampleEntryFields
@@ -144,7 +146,7 @@ pub struct Vp09Box {
   vpcc_box : VpccBox
   /// 上記のいずれにも該当しなかった子ボックス群（未知の box_type を含む）
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Vp09Box with Eq::{equal, not_equal}

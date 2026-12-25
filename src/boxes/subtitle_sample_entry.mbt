@@ -1,5 +1,6 @@
 ///|
 /// `stpp`（XML 字幕）サンプルエントリー。
+#derive(Eq, Hash, Debug)
 pub struct StppBox {
   /// データ参照インデックス
   data_reference_index : @bytes.NonZeroU16
@@ -11,7 +12,7 @@ pub struct StppBox {
   auxiliary_mime_types : @bytes.Utf8String
   /// 未知の子ボックス
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend StppBox with Eq::{equal, not_equal}
@@ -117,10 +118,11 @@ pub extend StppBox with @box.BaseBox::{box_type, is_unknown_box, children}
 
 ///|
 /// `vttC`（WebVTT 設定）ボックス。
+#derive(Eq, Hash, Debug)
 pub struct VttCBox {
   /// WebVTT の設定テキスト
   config : String
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend VttCBox with Eq::{equal, not_equal}
@@ -186,6 +188,7 @@ pub extend VttCBox with @box.BaseBox::{box_type, is_unknown_box, children}
 
 ///|
 /// `wvtt`（WebVTT）サンプルエントリー。
+#derive(Eq, Hash, Debug)
 pub struct WvttBox {
   /// データ参照インデックス
   data_reference_index : @bytes.NonZeroU16
@@ -193,7 +196,7 @@ pub struct WvttBox {
   vttc_box : VttCBox
   /// 未知の子ボックス
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend WvttBox with Eq::{equal, not_equal}
@@ -289,6 +292,7 @@ pub extend WvttBox with @box.BaseBox::{box_type, is_unknown_box, children}
 
 ///|
 /// `tx3g` の表示矩形。
+#derive(Eq, Hash, Debug)
 pub struct BoxRecord {
   /// top
   top : Int16
@@ -298,7 +302,7 @@ pub struct BoxRecord {
   bottom : Int16
   /// right
   right : Int16
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend BoxRecord with Eq::{equal, not_equal}
@@ -322,6 +326,7 @@ pub fn BoxRecord::new(
 
 ///|
 /// `tx3g` のスタイル。
+#derive(Eq, Hash, Debug)
 pub struct StyleRecord {
   /// 開始文字インデックス
   start_char : UInt32
@@ -335,7 +340,7 @@ pub struct StyleRecord {
   font_size : UInt32
   /// テキスト色（RGBA）
   text_color_rgba : Bytes
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend StyleRecord with Eq::{equal, not_equal}
@@ -368,12 +373,13 @@ pub fn StyleRecord::new(
 
 ///|
 /// `tx3g` のフォントエントリー。
+#derive(Eq, Hash, Debug)
 pub struct FontRecord {
   /// フォント ID
   font_id : UInt32
   /// フォント名
   font_name : Bytes
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend FontRecord with Eq::{equal, not_equal}
@@ -392,10 +398,11 @@ pub fn FontRecord::new(font_id : UInt32, font_name : Bytes) -> FontRecord {
 
 ///|
 /// `ftab` フォントテーブル。
+#derive(Eq, Hash, Debug)
 pub struct FtabBox {
   /// フォントエントリー列
   entries : Array[FontRecord]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend FtabBox with Eq::{equal, not_equal}
@@ -478,6 +485,7 @@ pub extend FtabBox with @box.BaseBox::{box_type, is_unknown_box, children}
 
 ///|
 /// `tx3g`（3GPP Timed Text）サンプルエントリー。
+#derive(Eq, Hash, Debug)
 pub struct Tx3gBox {
   /// データ参照インデックス
   data_reference_index : @bytes.NonZeroU16
@@ -497,7 +505,7 @@ pub struct Tx3gBox {
   ftab_box : FtabBox
   /// 未知の子ボックス
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Tx3gBox with Eq::{equal, not_equal}

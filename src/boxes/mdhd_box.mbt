@@ -21,6 +21,7 @@
 ///   inspect(decoded.language.to_string(), content="jpn")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct MdhdBox {
   /// このメディアが作成された時刻
   creation_time : @bytes.Mp4FileTime
@@ -40,7 +41,7 @@ pub struct MdhdBox {
   /// [`@bytes.LanguageCode`] の構築時に検証済みであるため、language 起因で
   /// encode が失敗することはない。
   language : @bytes.LanguageCode
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend MdhdBox with Eq::{equal, not_equal}

@@ -2,12 +2,13 @@
 /// [`SttsBox`] が保持するエントリー。
 ///
 /// 同一の `sample_delta` を持つ連続サンプルを run-length でまとめた 1 区間を表す。
+#derive(Eq, Hash, Debug)
 pub struct SttsEntry {
   /// 同じ [`SttsEntry::sample_delta`] を持つ連続サンプル数
   sample_count : UInt32
   /// 各サンプルの尺（[`MdhdBox::timescale`] 単位、すなわち media timescale 単位）
   sample_delta : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend SttsEntry with Eq::{equal, not_equal}
@@ -44,10 +45,11 @@ pub fn SttsEntry::new(
 ///   inspect(decoded.entries[1].sample_delta, content="20")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct SttsBox {
   /// (同尺サンプル数, サンプル尺) の連続を run-length で保持したエントリー列
   entries : Array[SttsEntry]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend SttsBox with Eq::{equal, not_equal}

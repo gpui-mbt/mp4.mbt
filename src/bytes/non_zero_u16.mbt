@@ -12,9 +12,10 @@
 ///   inspect(@bytes.NonZeroU16::default().get(), content="1")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct NonZeroU16 {
   value : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend NonZeroU16 with Eq::{equal, not_equal}

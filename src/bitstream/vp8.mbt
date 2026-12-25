@@ -1,11 +1,12 @@
 ///|
 /// VP8 のフレーム種別。
+#derive(Eq, Hash, Debug)
 pub(all) enum Vp8FrameType {
   /// キーフレーム
   Key
   /// 非キーフレーム
   Inter
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Vp8FrameType with Eq::{equal, not_equal}
@@ -18,12 +19,13 @@ pub extend Vp8FrameType with Debug::{to_repr}
 
 ///|
 /// VP8 のフレームヘッダー（先頭の tag のみ）。
+#derive(Eq, Hash, Debug)
 pub struct Vp8FrameHeader {
   /// キーフレームか
   keyframe : Bool
   /// フレームサイズ（ヘッダー込み）
   first_partition_size : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Vp8FrameHeader with Eq::{equal, not_equal}
@@ -57,6 +59,7 @@ pub fn parse_vp8_frame_header(
 
 ///|
 /// `build_vp08_box` の設定。
+#derive(Eq, Hash, Debug)
 pub struct Vp8SampleEntryConfig {
   /// 幅
   width : UInt32
@@ -68,7 +71,7 @@ pub struct Vp8SampleEntryConfig {
   level : UInt32
   /// bit depth
   bit_depth : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Vp8SampleEntryConfig with Eq::{equal, not_equal}

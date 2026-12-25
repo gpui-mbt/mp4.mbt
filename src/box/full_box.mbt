@@ -1,9 +1,10 @@
 ///|
 /// [`FullBox`] の共通ヘッダー（version 1 バイト + flags 3 バイト）。
+#derive(Eq, Hash, Debug)
 pub struct FullBoxHeader {
   version : UInt32
   flags : FullBoxFlags
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend FullBoxHeader with Eq::{equal, not_equal}
@@ -18,9 +19,10 @@ pub extend FullBoxHeader with Debug::{to_repr}
 /// FullBox のヘッダーに含まれる 24-bit ビットフラグ。
 ///
 /// 生の `UInt32` を保持し、エンコード時は下位 24-bit だけが書かれる。
+#derive(Eq, Hash, Debug)
 pub struct FullBoxFlags {
   value : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend FullBoxFlags with Eq::{equal, not_equal}

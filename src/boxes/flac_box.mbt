@@ -5,6 +5,7 @@
 /// <https://github.com/xiph/flac/blob/master/doc/isoflac.txt>
 ///
 /// FLAC 音声用のサンプルエントリー。`dfLa` ボックスを必須の子として持つ。
+#derive(Eq, Hash, Debug)
 pub struct FlacBox {
   /// 音声系サンプルエントリー共通フィールド
   audio : AudioSampleEntryFields
@@ -12,7 +13,7 @@ pub struct FlacBox {
   dfla_box : DflaBox
   /// 上記のいずれにも該当しなかった子ボックス群（未知の box_type を含む）
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend FlacBox with Eq::{equal, not_equal}

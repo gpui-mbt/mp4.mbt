@@ -5,10 +5,11 @@
 /// ために使う。既定値は [`ParseLimits::DEFAULT_MAX_ALLOCATION_SIZE`] と
 /// [`ParseLimits::DEFAULT_MAX_NESTING_DEPTH`] で、[`ParseLimits::new`] で
 /// 変更できる。
+#derive(Eq, Debug)
 pub struct ParseLimits {
   max_allocation_size : UInt64
   max_nesting_depth : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ParseLimits with Eq::{equal, not_equal}

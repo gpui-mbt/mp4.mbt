@@ -1,5 +1,6 @@
 ///|
 /// AV1 の OBU 種別。
+#derive(Eq, Hash, Debug)
 pub(all) enum Av1ObuType {
   /// Sequence Header (1)
   SequenceHeader
@@ -11,7 +12,7 @@ pub(all) enum Av1ObuType {
   Frame
   /// その他
   Other(UInt32)
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Av1ObuType with Eq::{equal, not_equal}
@@ -36,12 +37,13 @@ pub fn Av1ObuType::from_value(value : UInt32) -> Av1ObuType {
 
 ///|
 /// OBU 解析時のコンテキスト。
+#derive(Eq, Hash, Debug)
 pub(all) enum Av1ObuParseContext {
   /// 通常のストリーム
   Stream
   /// 設定 OBU 列（`av1C`）
   Config
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Av1ObuParseContext with Eq::{equal, not_equal}
@@ -54,6 +56,7 @@ pub extend Av1ObuParseContext with Debug::{to_repr}
 
 ///|
 /// 1 個の OBU。
+#derive(Eq, Hash, Debug)
 pub struct Av1Obu {
   /// OBU 種別
   obu_type : Av1ObuType
@@ -61,7 +64,7 @@ pub struct Av1Obu {
   has_extension : Bool
   /// ペイロード
   payload : Bytes
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Av1Obu with Eq::{equal, not_equal}
@@ -139,6 +142,7 @@ pub fn parse_obus(
 
 ///|
 /// AV1 の Sequence Header（先頭の profile/level のみ）。
+#derive(Eq, Hash, Debug)
 pub struct Av1SequenceHeader {
   /// seq_profile (0..=2)
   seq_profile : UInt32
@@ -146,7 +150,7 @@ pub struct Av1SequenceHeader {
   seq_level_idx : UInt32
   /// seq_tier[0]
   seq_tier : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Av1SequenceHeader with Eq::{equal, not_equal}
@@ -203,12 +207,13 @@ pub fn parse_sequence_header(
 
 ///|
 /// AV1 の frame header prefix（先頭の frame_type/show_frame のみ）。
+#derive(Eq, Hash, Debug)
 pub struct Av1FrameHeaderPrefix {
   /// show_frame
   show_frame : Bool
   /// frame_type
   frame_type : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Av1FrameHeaderPrefix with Eq::{equal, not_equal}
@@ -233,6 +238,7 @@ pub fn parse_frame_header_prefix(
 
 ///|
 /// `build_av01_box` の設定。
+#derive(Eq, Hash, Debug)
 pub struct Av1SampleEntryConfig {
   /// 幅
   width : UInt32
@@ -254,7 +260,7 @@ pub struct Av1SampleEntryConfig {
   subsampling_x : Bool
   /// subsampling_y
   subsampling_y : Bool
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Av1SampleEntryConfig with Eq::{equal, not_equal}

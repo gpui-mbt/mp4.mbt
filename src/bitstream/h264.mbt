@@ -1,5 +1,6 @@
 ///|
 /// H.264 の NAL ユニット種別（主要値）。
+#derive(Eq, Hash, Debug)
 pub(all) enum H264NalUnitType {
   /// 非 IDR スライス (1)
   NonIdrSlice
@@ -15,7 +16,7 @@ pub(all) enum H264NalUnitType {
   Aud
   /// その他
   Other(UInt32)
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend H264NalUnitType with Eq::{equal, not_equal}
@@ -42,12 +43,13 @@ pub fn H264NalUnitType::from_value(value : UInt32) -> H264NalUnitType {
 
 ///|
 /// 1 個の NAL ユニット（NAL ヘッダーを含む）。
+#derive(Eq, Hash, Debug)
 pub struct H264NalUnit {
   /// NAL 種別
   nal_unit_type : H264NalUnitType
   /// NAL 本体（NAL ヘッダーを含み、開始コード/長さプレフィックスを含まない）
   data : Bytes
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend H264NalUnit with Eq::{equal, not_equal}
@@ -207,6 +209,7 @@ pub fn collect_nal_units(
 
 ///|
 /// H.264 の profile / level 情報。
+#derive(Eq, Hash, Debug)
 pub struct H264ProfileLevelId {
   /// profile_idc
   profile_idc : UInt32
@@ -214,7 +217,7 @@ pub struct H264ProfileLevelId {
   profile_iop : UInt32
   /// level_idc
   level_idc : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend H264ProfileLevelId with Eq::{equal, not_equal}
@@ -281,6 +284,7 @@ fn hex2(value : UInt32) -> String {
 
 ///|
 /// SPS の解析結果（幅・高さ・profile/level）。
+#derive(Eq, Hash, Debug)
 pub struct H264Sps {
   /// profile / level
   profile_level_id : H264ProfileLevelId
@@ -294,7 +298,7 @@ pub struct H264Sps {
   width : UInt32
   /// クロップ適用後の高さ
   height : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend H264Sps with Eq::{equal, not_equal}
@@ -477,10 +481,11 @@ pub fn remove_emulation_prevention(data : Bytes) -> Bytes {
 
 ///|
 /// `build_avc1_box` の設定。
+#derive(Eq, Hash, Debug)
 pub struct H264SampleEntryConfig {
   /// NAL 長フィールド幅
   length_size : LengthSize
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend H264SampleEntryConfig with Eq::{equal, not_equal}

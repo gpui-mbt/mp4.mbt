@@ -5,6 +5,7 @@
 /// [`HdlrBox::track_kind`](gpui-mbt/mp4/boxes) で導出する。上流と同じく
 /// 未知の handler を表す variant は持たず、未知は `None` として扱う
 /// （映像などへ丸めない）。
+#derive(Eq, Hash, Debug)
 pub(all) enum TrackKind {
   /// 音声トラック
   Audio
@@ -17,7 +18,7 @@ pub(all) enum TrackKind {
   /// 種別は `subt`（`stpp` 用）または `text`（`wvtt` / `tx3g` 用）で、
   /// どちらもこの variant にマップされる。
   Subtitle
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend TrackKind with Eq::{equal, not_equal}

@@ -14,10 +14,11 @@
 ///   inspect(decoded.chunk_offsets[0], content="4294967295")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct StcoBox {
   /// 各チャンクのファイル先頭からの絶対バイトオフセット（32-bit）
   chunk_offsets : Array[UInt32]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend StcoBox with Eq::{equal, not_equal}
@@ -121,10 +122,11 @@ pub extend StcoBox with @box.FullBox::{full_box_version, full_box_flags}
 ///   inspect(decoded.chunk_offsets[0], content="4294967296")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct Co64Box {
   /// 各チャンクのファイル先頭からの絶対バイトオフセット（64-bit）
   chunk_offsets : Array[UInt64]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Co64Box with Eq::{equal, not_equal}

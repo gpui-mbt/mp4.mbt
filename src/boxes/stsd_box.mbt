@@ -29,10 +29,11 @@
 ///   inspect(decoded.entries.length(), content="1")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct StsdBox {
   /// サンプルエントリー列（コーデックごとの記述）
   entries : Array[SampleEntry]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend StsdBox with Eq::{equal, not_equal}

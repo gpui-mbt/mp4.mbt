@@ -1,5 +1,6 @@
 ///|
 /// [`StscBox`] が保持するエントリー。
+#derive(Eq, Hash, Debug)
 pub struct StscEntry {
   /// この設定が始まる最初のチャンク番号（1 始まり）
   first_chunk : @bytes.NonZeroU32
@@ -7,7 +8,7 @@ pub struct StscEntry {
   sample_per_chunk : UInt32
   /// 該当区間のサンプルが参照する [`StsdBox::entries`] のインデックス（1 始まり）
   sample_description_index : @bytes.NonZeroU32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend StscEntry with Eq::{equal, not_equal}
@@ -50,11 +51,12 @@ pub fn StscEntry::new(
 ///   inspect(decoded.entries[0].sample_per_chunk, content="2")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct StscBox {
   /// (開始チャンク, チャンク当たりサンプル数, サンプル記述子インデックス) の
   /// run-length 表現によるエントリー列
   entries : Array[StscEntry]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend StscBox with Eq::{equal, not_equal}

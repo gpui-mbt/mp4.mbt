@@ -17,6 +17,7 @@
 ///   inspect(decoded.trex_boxes[0].track_id, content="1")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct MvexBox {
   /// フラグメント化されたムービー全体の尺を保持する `mehd`（省略可）
   mehd_box : MehdBox?
@@ -24,7 +25,7 @@ pub struct MvexBox {
   trex_boxes : Array[TrexBox]
   /// 未知の子ボックス
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend MvexBox with Eq::{equal, not_equal}
@@ -127,10 +128,11 @@ pub extend MvexBox with @box.BaseBox::{box_type, is_unknown_box, children}
 /// [ISO/IEC 14496-12] MovieExtendsHeaderBox（`mehd`）(親: [`MvexBox`])。
 ///
 /// フラグメント化されたムービー全体の尺を保持する。上流 `MehdBox` に対応する。
+#derive(Eq, Hash, Debug)
 pub struct MehdBox {
   /// 全フラグメントを結合した後のムービー全体の尺（movie timescale 単位）
   fragment_duration : UInt64
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend MehdBox with Eq::{equal, not_equal}
@@ -226,6 +228,7 @@ pub extend MehdBox with @box.FullBox::{full_box_version, full_box_flags}
 /// [ISO/IEC 14496-12] TrackExtendsBox（`trex`）(親: [`MvexBox`])。
 ///
 /// トラックフラグメントの既定値を保持する。上流 `TrexBox` に対応する。
+#derive(Eq, Hash, Debug)
 pub struct TrexBox {
   /// この既定値が適用される `tkhd` の track_id
   track_id : UInt32
@@ -237,7 +240,7 @@ pub struct TrexBox {
   default_sample_size : UInt32
   /// 既定のサンプルフラグ
   default_sample_flags : SampleFlags
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend TrexBox with Eq::{equal, not_equal}

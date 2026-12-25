@@ -7,6 +7,7 @@
 /// として生バイト列を保持する（上流の `Unknown` フォールバックと同じ）。
 ///
 /// 字幕系エントリー（`stpp` / `wvtt` / `tx3g`）も型付き variant として扱う。
+#derive(Eq, Hash, Debug)
 pub(all) enum SampleEntry {
   /// H.264 (AVC) 用サンプルエントリー（`avc1`）
   Avc1(Avc1Box)
@@ -37,7 +38,7 @@ pub(all) enum SampleEntry {
   /// demux 時に未知の box_type が出現した場合の保持先、および
   /// mux 時に任意の未知サンプルエントリーを組み込む場合に使う
   Unknown(UnknownBox)
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend SampleEntry with Eq::{equal, not_equal}

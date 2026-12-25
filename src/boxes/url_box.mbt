@@ -17,13 +17,14 @@
 ///   )
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct UrlBox {
   /// メディアデータの所在を表す URL 文字列
   ///
   /// `None` の場合はメディアデータがこのファイル内に格納されていること
   /// （FullBox の flags の `self-contained` ビットが立っている状態）を表す。
   location : @bytes.Utf8String?
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend UrlBox with Eq::{equal, not_equal}

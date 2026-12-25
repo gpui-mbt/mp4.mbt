@@ -24,13 +24,14 @@
 ///   }
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub(all) enum StszBox {
   /// 全サンプルが同一サイズの場合（wire-format の `sample_size` が非零）
   Fixed(sample_size~ : @bytes.NonZeroU32, sample_count~ : UInt32)
   /// サンプルごとにサイズが異なる場合（wire-format の `sample_size` が 0 で、
   /// per-sample の `entry_size` 配列が後続する）
   Variable(entry_sizes~ : Array[UInt32])
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend StszBox with Eq::{equal, not_equal}

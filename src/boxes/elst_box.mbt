@@ -4,6 +4,7 @@
 /// 同一 struct 内で [`ElstEntry::edit_duration`] は movie timescale 単位、
 /// [`ElstEntry::media_time`] は media timescale 単位という二重 timescale に
 /// なっている。取り違えると再生範囲がずれるため注意する。
+#derive(Eq, Hash, Debug)
 pub struct ElstEntry {
   /// このエントリーの継続時間（[`MvhdBox::timescale`] 単位、すなわち
   /// movie timescale 単位で表す）
@@ -14,7 +15,7 @@ pub struct ElstEntry {
   media_time : Int64
   /// このエントリーの再生レート（1.0 が通常速度）
   media_rate : @bytes.FixedPointNumber
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend ElstEntry with Eq::{equal, not_equal}
@@ -54,10 +55,11 @@ pub fn ElstEntry::new(
 ///   inspect(decoded.entries[0].media_rate.integer(), content="1")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct ElstBox {
   /// 編集リストのエントリー列
   entries : Array[ElstEntry]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend ElstBox with Eq::{equal, not_equal}

@@ -14,6 +14,7 @@
 ///   inspect(decoded.least_decode_to_display_delta, content="-2")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct CslgBox {
   /// FullBox バージョン（0 または 1）
   ///
@@ -30,7 +31,7 @@ pub struct CslgBox {
   composition_start_time : Int64
   /// このトラックの composition（表示）終了時刻（media timescale 単位）
   composition_end_time : Int64
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend CslgBox with Eq::{equal, not_equal}

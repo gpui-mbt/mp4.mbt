@@ -19,6 +19,7 @@
 ///   }
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub(all) enum MediaHeader {
   /// 音声トラック用（`smhd`）
   Smhd(SmhdBox)
@@ -28,7 +29,7 @@ pub(all) enum MediaHeader {
   Sthd(SthdBox)
   /// 汎用トラック用（`nmhd`。ヒントトラック等で使われる）
   Nmhd(NmhdBox)
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend MediaHeader with Eq::{equal, not_equal}
@@ -130,10 +131,11 @@ pub extend MediaHeader with @box.BaseBox::{box_type, is_unknown_box, children}
 ///   )
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct SmhdBox {
   /// ステレオ音声の左右バランス（0.0 が中央、-1.0 が全左、+1.0 が全右）
   balance : @bytes.FixedPointNumber
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend SmhdBox with Eq::{equal, not_equal}
@@ -241,12 +243,13 @@ pub extend SmhdBox with @box.FullBox::{full_box_version, full_box_flags}
 ///   )
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct VmhdBox {
   /// 映像合成モード（0: コピー。ほとんどのファイルは 0 を用いる）
   graphicsmode : UInt16
   /// [`VmhdBox::graphicsmode`] の合成で使う RGB 色（0..=65535 の 16 ビット値 × 3）
   opcolor : Array[UInt16]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend VmhdBox with Eq::{equal, not_equal}
@@ -366,7 +369,8 @@ pub extend VmhdBox with @box.FullBox::{full_box_version, full_box_flags}
 ///   )
 /// }
 /// ```
-pub struct SthdBox {} derive(Eq, Hash, Debug)
+#derive(Eq, Hash, Debug)
+pub struct SthdBox {}
 
 ///|
 pub extend SthdBox with Eq::{equal, not_equal}
@@ -462,7 +466,8 @@ pub extend SthdBox with @box.FullBox::{full_box_version, full_box_flags}
 ///   )
 /// }
 /// ```
-pub struct NmhdBox {} derive(Eq, Hash, Debug)
+#derive(Eq, Hash, Debug)
+pub struct NmhdBox {}
 
 ///|
 pub extend NmhdBox with Eq::{equal, not_equal}

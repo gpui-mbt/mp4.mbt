@@ -26,6 +26,7 @@
 ///   inspect(decoded.next_track_id, content="1")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct MvhdBox {
   /// このムービーが作成された時刻
   creation_time : @bytes.Mp4FileTime
@@ -46,7 +47,7 @@ pub struct MvhdBox {
   matrix : Array[Int32]
   /// 次のトラックに割り当てるべきトラック ID の候補値
   next_track_id : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend MvhdBox with Eq::{equal, not_equal}

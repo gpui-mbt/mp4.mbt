@@ -3,6 +3,7 @@
 /// OpusSampleEntry class (親: [`StsdBox`])。上流 `OpusBox` に対応する。
 ///
 /// Opus 音声用のサンプルエントリー。`dOps` ボックスを必須の子として持つ。
+#derive(Eq, Hash, Debug)
 pub struct OpusBox {
   /// 音声系サンプルエントリー共通フィールド
   audio : AudioSampleEntryFields
@@ -10,7 +11,7 @@ pub struct OpusBox {
   dops_box : DopsBox
   /// 上記のいずれにも該当しなかった子ボックス群（未知の box_type を含む）
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend OpusBox with Eq::{equal, not_equal}

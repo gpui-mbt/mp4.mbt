@@ -1,5 +1,6 @@
 ///|
 /// H.265 の NAL ユニット種別（主要値）。
+#derive(Eq, Hash, Debug)
 pub(all) enum H265NalUnitType {
   /// VPS (32)
   Vps
@@ -13,7 +14,7 @@ pub(all) enum H265NalUnitType {
   IdrNLp
   /// その他
   Other(UInt32)
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend H265NalUnitType with Eq::{equal, not_equal}
@@ -39,12 +40,13 @@ pub fn H265NalUnitType::from_value(value : UInt32) -> H265NalUnitType {
 
 ///|
 /// 1 個の H.265 NAL ユニット（2 バイトの NAL ヘッダーを含む）。
+#derive(Eq, Hash, Debug)
 pub struct H265NalUnit {
   /// NAL 種別
   nal_unit_type : H265NalUnitType
   /// NAL 本体
   data : Bytes
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend H265NalUnit with Eq::{equal, not_equal}
@@ -192,6 +194,7 @@ pub fn collect_nal_units_h265(
 
 ///|
 /// H.265 の SPS 解析結果（profile/level と設定値）。
+#derive(Eq, Hash, Debug)
 pub struct H265Sps {
   /// general_profile_space
   general_profile_space : UInt32
@@ -213,7 +216,7 @@ pub struct H265Sps {
   width : UInt32
   /// クロップ適用後の高さ（設定値から写す）
   height : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend H265Sps with Eq::{equal, not_equal}
@@ -270,6 +273,7 @@ pub fn parse_sps_h265(
 
 ///|
 /// 固定フレームレートの状態。
+#derive(Eq, Hash, Debug)
 pub(all) enum H265ConstantFrameRate {
   /// 不明
   Unknown
@@ -277,7 +281,7 @@ pub(all) enum H265ConstantFrameRate {
   Constant
   /// temporal layer ごとに定フレームレート
   PerTemporalLayer
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend H265ConstantFrameRate with Eq::{equal, not_equal}
@@ -290,6 +294,7 @@ pub extend H265ConstantFrameRate with Debug::{to_repr}
 
 ///|
 /// `build_hev1_box` / `build_hvc1_box` の設定。
+#derive(Eq, Hash, Debug)
 pub struct H265SampleEntryConfig {
   /// NAL 長フィールド幅
   length_size : LengthSize
@@ -301,7 +306,7 @@ pub struct H265SampleEntryConfig {
   width : UInt32
   /// 映像の高さ
   height : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend H265SampleEntryConfig with Eq::{equal, not_equal}

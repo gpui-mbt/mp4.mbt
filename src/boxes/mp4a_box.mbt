@@ -4,6 +4,7 @@
 ///
 /// MPEG-4 音声（主に AAC）用のサンプルエントリー。`esds` ボックスを
 /// 必須の子として持つ。
+#derive(Eq, Hash, Debug)
 pub struct Mp4aBox {
   /// 音声系サンプルエントリー共通フィールド
   audio : AudioSampleEntryFields
@@ -11,7 +12,7 @@ pub struct Mp4aBox {
   esds_box : EsdsBox
   /// 上記のいずれにも該当しなかった子ボックス群（未知の box_type を含む）
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Mp4aBox with Eq::{equal, not_equal}

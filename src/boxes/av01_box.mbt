@@ -3,6 +3,7 @@
 /// (親: [`StsdBox`])。上流 `Av01Box` に対応する。
 ///
 /// AV1 用のサンプルエントリー。`av1C` ボックスを必須の子として持つ。
+#derive(Eq, Hash, Debug)
 pub struct Av01Box {
   /// 映像系サンプルエントリー共通フィールド
   visual : VisualSampleEntryFields
@@ -10,7 +11,7 @@ pub struct Av01Box {
   av1c_box : Av1cBox
   /// 上記のいずれにも該当しなかった子ボックス群（未知の box_type を含む）
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Av01Box with Eq::{equal, not_equal}

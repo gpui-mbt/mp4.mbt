@@ -12,12 +12,13 @@
 ///   inspect(b is @bytes.Either::B(_), content="true")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub(all) enum Either[A, B] {
   /// 型引数 `A` に対応する variant
   A(A)
   /// 型引数 `B` に対応する variant
   B(B)
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Either with Eq::{equal, not_equal}

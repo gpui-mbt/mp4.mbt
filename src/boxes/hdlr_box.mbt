@@ -22,12 +22,13 @@
 ///   inspect(decoded.name == b"VideoHandler", content="true")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct HdlrBox {
   /// ハンドラー種別（`soun` / `vide` / `subt` / `text` などの 4 バイトコード）
   handler_type : @bytes.FourCC
   /// ハンドラ名（生バイト列。NUL 終端やサイズ前置は解釈しない）
   name : Bytes
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend HdlrBox with Eq::{equal, not_equal}

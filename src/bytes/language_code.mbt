@@ -23,9 +23,10 @@
 ///   )
 /// }
 /// ```
+#derive(Eq, Hash)
 pub struct LanguageCode {
   bytes : Bytes
-} derive(Eq, Hash)
+}
 
 ///|
 pub extend LanguageCode with Eq::{equal, not_equal}

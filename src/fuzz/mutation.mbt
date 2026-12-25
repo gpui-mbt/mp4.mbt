@@ -1,7 +1,7 @@
 ///|
 /// 決定的な xorshift32 乱数。
-pub struct XorShift32 {
-  priv mut state : UInt32
+struct XorShift32 {
+  mut state : UInt32
 }
 
 ///|

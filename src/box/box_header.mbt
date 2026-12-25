@@ -21,10 +21,11 @@ pub const MAX_BOX_HEADER_SIZE : Int32 = 4 + 4 + 16 + 8
 ///   inspect(header.external_size(), content="8")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct BoxHeader {
   box_type : @bytes.BoxType
   box_size : BoxSize
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend BoxHeader with Eq::{equal, not_equal}

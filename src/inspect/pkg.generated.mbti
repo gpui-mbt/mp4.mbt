@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "gpui-mbt/mp4/inspect"
 
 import {
@@ -9,9 +9,9 @@ import {
 // Values
 pub fn box_rows(Array[@boxes.BoxNode]) -> Array[String]
 
-pub fn hex_dump(Bytes, Int) -> Array[String]
+pub fn hex_dump(Bytes, Int32) -> Array[String]
 
-pub fn sample_rows(Array[@demux.Sample], Int, Int) -> Array[String]
+pub fn sample_rows(Array[@demux.Sample], Int32, Int32) -> Array[String]
 
 pub fn track_rows(ArrayView[@demux.TrackInfo]) -> Array[String]
 

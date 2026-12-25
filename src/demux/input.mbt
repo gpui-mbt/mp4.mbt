@@ -3,6 +3,7 @@
 ///
 /// 上流 `RequiredInput` に対応する。`size` が `None` の場合はファイル末尾までを
 /// 意味する。
+#derive(Eq, Hash, Debug)
 pub(all) struct RequiredInput {
   /// 必要なデータの開始位置（バイト単位）
   position : UInt64
@@ -11,7 +12,7 @@ pub(all) struct RequiredInput {
   /// ここで指定されたサイズはあくまでもヒントであり、厳密に一致したサイズの
   /// データを提供する必要はない
   size : UInt64?
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend RequiredInput with Eq::{equal, not_equal}
@@ -64,12 +65,13 @@ pub fn RequiredInput::is_satisfied_by(
 /// `handle_input` 系 API に渡す入力データを表す。
 ///
 /// 上流 `Input<'a>` に対応する。`data` はコピーのないビューを保持する。
+#derive(Eq, Hash, Debug)
 pub(all) struct Input {
   /// `data` がファイル内で始まる位置（バイト単位）
   position : UInt64
   /// ファイルデータのバッファ
   data : BytesView
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Input with Eq::{equal, not_equal}

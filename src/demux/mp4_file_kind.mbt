@@ -2,12 +2,13 @@
 /// MP4 ファイルの種別。
 ///
 /// 上流 `Mp4FileKind` に対応する。
+#derive(Eq, Hash, Debug)
 pub(all) enum Mp4FileKind {
   /// 通常の MP4 ファイル
   Mp4
   /// Fragmented MP4 ファイル
   FragmentedMp4
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Mp4FileKind with Eq::{equal, not_equal}
@@ -90,9 +91,9 @@ fn[T] wrap_decode(f : () -> T raise @bytes.Mp4Error) -> T raise DemuxError {
 ///   assert_eq(required.size, Some(32))
 /// }
 /// ```
-pub struct Mp4FileKindDetector {
-  priv mut phase : Phase
-  priv mut handle_input_error : DemuxError?
+struct Mp4FileKindDetector {
+  mut phase : Phase
+  mut handle_input_error : DemuxError?
 }
 
 ///|

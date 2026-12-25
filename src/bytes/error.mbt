@@ -1,5 +1,6 @@
 ///|
 /// エラーの分類。上流 `shiguredo_mp4::ErrorKind` に対応する。
+#derive(Eq, Hash)
 pub(all) enum ErrorKind {
   /// 入力データの形式または構造が無効である
   InvalidInput
@@ -9,7 +10,7 @@ pub(all) enum ErrorKind {
   InsufficientBuffer
   /// 操作またはデータ形式がサポートされていない
   Unsupported
-} derive(Eq, Hash)
+}
 
 ///|
 pub extend ErrorKind with Eq::{equal, not_equal}
@@ -55,7 +56,7 @@ pub(all) suberror Mp4Error {
     reason~ : String,
     offset~ : UInt64?,
     box_type~ : BoxType?,
-    loc~ : SourceLoc
+    loc~ : SourceLoc,
   )
 }
 

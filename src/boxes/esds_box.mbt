@@ -31,10 +31,11 @@
 ///   inspect(decoded == box, content="true")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct EsdsBox {
   /// このエントリー配下の ElementaryStream 記述子
   es : EsDescriptor
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend EsdsBox with Eq::{equal, not_equal}

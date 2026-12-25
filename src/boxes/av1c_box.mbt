@@ -3,6 +3,7 @@
 /// (親: [`Av01Box`])。上流 `Av1cBox` に対応する。
 ///
 /// AV1 のコーデック設定を保持する。
+#derive(Eq, Hash, Debug)
 pub struct Av1cBox {
   /// AV1 の `seq_profile`（3 ビット）
   seq_profile : @bytes.Uint
@@ -27,7 +28,7 @@ pub struct Av1cBox {
   initial_presentation_delay_minus_one : @bytes.Uint?
   /// AV1 の設定 OBU 列（`Sequence Header OBU` などを raw で保持する）
   config_obus : Bytes
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Av1cBox with Eq::{equal, not_equal}

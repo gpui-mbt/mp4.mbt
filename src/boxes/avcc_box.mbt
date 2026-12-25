@@ -3,6 +3,7 @@
 /// 上流 `AvccBox` に対応する。
 ///
 /// H.264 のデコーダー設定（AVCDecoderConfigurationRecord）を保持する。
+#derive(Eq, Hash, Debug)
 pub struct AvccBox {
   /// H.264 プロファイル識別子（`profile_idc`）
   avc_profile_indication : UInt32
@@ -27,7 +28,7 @@ pub struct AvccBox {
   bit_depth_chroma_minus8 : @bytes.Uint?
   /// SPS 拡張 NAL ユニットのバイト列（`chroma_format` と同じ条件で存在しうる）
   sps_ext_list : Array[Bytes]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend AvccBox with Eq::{equal, not_equal}

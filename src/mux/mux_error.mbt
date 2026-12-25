@@ -17,7 +17,7 @@ pub(all) suberror MuxError {
   TimescaleMismatch(
     track_kind~ : @bytes.TrackKind,
     expected~ : @bytes.NonZeroU32,
-    actual~ : @bytes.NonZeroU32
+    actual~ : @bytes.NonZeroU32,
   )
   /// 同一トラック内に両立しない sample entry が混在している
   MixedSampleEntries(track_kind~ : @bytes.TrackKind)

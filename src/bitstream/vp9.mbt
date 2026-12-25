@@ -1,11 +1,12 @@
 ///|
 /// VP9 のフレーム種別。
+#derive(Eq, Hash, Debug)
 pub(all) enum Vp9FrameType {
   /// キーフレーム
   Key
   /// 非キーフレーム
   Inter
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Vp9FrameType with Eq::{equal, not_equal}
@@ -18,6 +19,7 @@ pub extend Vp9FrameType with Debug::{to_repr}
 
 ///|
 /// VP9 のフレームヘッダー（先頭の uncompressed header の一部）。
+#derive(Eq, Hash, Debug)
 pub struct Vp9FrameHeader {
   /// キーフレームか
   keyframe : Bool
@@ -29,7 +31,7 @@ pub struct Vp9FrameHeader {
   width : UInt32
   /// 高さ
   height : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Vp9FrameHeader with Eq::{equal, not_equal}
@@ -69,6 +71,7 @@ pub fn parse_vp9_frame_header(
 
 ///|
 /// `build_vp09_box` の設定。
+#derive(Eq, Hash, Debug)
 pub struct Vp9SampleEntryConfig {
   /// 幅
   width : UInt32
@@ -80,7 +83,7 @@ pub struct Vp9SampleEntryConfig {
   level : UInt32
   /// bit depth
   bit_depth : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Vp9SampleEntryConfig with Eq::{equal, not_equal}

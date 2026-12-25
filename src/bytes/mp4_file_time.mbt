@@ -17,9 +17,10 @@
 ///   inspect(@bytes.Mp4FileTime::default().as_secs(), content="0")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct Mp4FileTime {
   seconds : UInt64
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Mp4FileTime with Eq::{equal, not_equal}
@@ -63,7 +64,7 @@ pub impl Compare for Mp4FileTime with fn compare(
 }
 
 ///|
-pub extend Mp4FileTime with Compare::{compare, op_lt, op_gt, op_le, op_ge}
+pub extend Mp4FileTime with Compare::{compare, lt, gt, le, ge}
 
 ///|
 pub impl Default for Mp4FileTime with fn default() {

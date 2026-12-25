@@ -31,6 +31,7 @@
 ///   inspect(decoded.width.integer(), content="1920")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct TkhdBox {
   /// このトラックが有効かどうか（`flags` の bit 0 に対応）
   flag_track_enabled : Bool
@@ -68,7 +69,7 @@ pub struct TkhdBox {
   ///
   /// [`TkhdBox::flag_track_size_is_aspect_ratio`] が `true` のときはアスペクト比を表す
   height : @bytes.FixedPointNumber
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend TkhdBox with Eq::{equal, not_equal}

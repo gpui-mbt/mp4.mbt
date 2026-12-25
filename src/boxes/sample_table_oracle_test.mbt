@@ -47,7 +47,7 @@ fn sample_table_accessor_error_lines(
     @boxes.SampleTableAccessorError::InconsistentSampleCount(
       stts_sample_count~,
       other_box_type~,
-      other_sample_count~
+      other_sample_count~,
     ) => {
       lines.push("error.variant=InconsistentSampleCount")
       lines.push("stts_sample_count=\{stts_sample_count}")
@@ -55,14 +55,14 @@ fn sample_table_accessor_error_lines(
       lines.push("other_sample_count=\{other_sample_count}")
     }
     @boxes.SampleTableAccessorError::FirstChunkIndexIsNotOne(
-      actual_chunk_index~
+      actual_chunk_index~,
     ) => {
       lines.push("error.variant=FirstChunkIndexIsNotOne")
       lines.push("actual_chunk_index=\{actual_chunk_index.get()}")
     }
     @boxes.SampleTableAccessorError::LastChunkIndexIsTooLarge(
       max_chunk_index~,
-      last_chunk_index~
+      last_chunk_index~,
     ) => {
       lines.push("error.variant=LastChunkIndexIsTooLarge")
       lines.push("max_chunk_index=\{max_chunk_index.get()}")
@@ -71,7 +71,7 @@ fn sample_table_accessor_error_lines(
     @boxes.SampleTableAccessorError::MissingSampleEntry(
       stsc_entry_index~,
       sample_description_index~,
-      sample_entry_count~
+      sample_entry_count~,
     ) => {
       lines.push("error.variant=MissingSampleEntry")
       lines.push("stsc_entry_index=\{stsc_entry_index}")
@@ -87,7 +87,7 @@ fn sample_table_accessor_error_lines(
     @boxes.SampleTableAccessorError::SampleCountOverflow(
       box_type~,
       accumulated_sample_count~,
-      entry_sample_count~
+      entry_sample_count~,
     ) => {
       lines.push("error.variant=SampleCountOverflow")
       lines.push("box_type=\{box_type.to_string()}")
@@ -97,7 +97,7 @@ fn sample_table_accessor_error_lines(
     @boxes.SampleTableAccessorError::SampleDataOffsetOverflow(
       sample_index~,
       accumulated_offset~,
-      sample_data_size~
+      sample_data_size~,
     ) => {
       lines.push("error.variant=SampleDataOffsetOverflow")
       lines.push("sample_index=\{sample_index.get()}")

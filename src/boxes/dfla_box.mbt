@@ -3,6 +3,7 @@
 ///
 /// FLAC 仕様の METADATA_BLOCK 構造を表現する
 /// （<https://xiph.org/flac/format.html>）。
+#derive(Eq, Hash, Debug)
 pub struct FlacMetadataBlock {
   /// 最後のメタデータブロックかどうかを示すフラグ（1 ビット）
   last_metadata_block_flag : @bytes.Uint
@@ -12,7 +13,7 @@ pub struct FlacMetadataBlock {
   block_type : @bytes.Uint
   /// ブロックデータ
   block_data : Bytes
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend FlacMetadataBlock with Eq::{equal, not_equal}
@@ -129,11 +130,12 @@ pub extend FlacMetadataBlock with @bytes.Encode::{encode}
 /// (親: [`FlacBox`])。上流 `DflaBox` に対応する。
 ///
 /// <https://github.com/xiph/flac/blob/master/doc/isoflac.txt>
+#derive(Eq, Hash, Debug)
 pub struct DflaBox {
   /// FLAC メタデータブロックのリスト。
   /// 最初のブロックは必ず STREAMINFO (block_type=0) でなければならない
   metadata_blocks : Array[FlacMetadataBlock]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend DflaBox with Eq::{equal, not_equal}

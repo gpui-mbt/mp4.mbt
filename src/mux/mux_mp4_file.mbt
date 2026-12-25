@@ -1,5 +1,6 @@
 ///|
 /// [`Mp4FileMuxer`] のオプション。
+#derive(Eq, Hash, Debug)
 pub struct Mp4FileMuxerOptions {
   /// faststart 用に事前確保する moov のサイズ（バイト）
   reserved_moov_box_size : UInt64
@@ -7,7 +8,7 @@ pub struct Mp4FileMuxerOptions {
   creation_timestamp : UInt64
   /// トラックメタデータ
   tracks : TrackMetadataOptions
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Mp4FileMuxerOptions with Eq::{equal, not_equal}
@@ -40,14 +41,15 @@ pub fn Mp4FileMuxerOptions::default() -> Mp4FileMuxerOptions {
 
 ///|
 /// ファイナライズ結果として書き込むボックス群。
-pub struct FinalizedBoxes {
-  priv head_boxes_bytes : Bytes
-  priv moov_box_offset : UInt64
-  priv moov_box_bytes : Bytes
-  priv mdat_box_offset : UInt64
-  priv mdat_box_header_bytes : Bytes
-  priv moov_box : @boxes.MoovBox
-} derive(Debug)
+#derive(Debug)
+struct FinalizedBoxes {
+  head_boxes_bytes : Bytes
+  moov_box_offset : UInt64
+  moov_box_bytes : Bytes
+  mdat_box_offset : UInt64
+  mdat_box_header_bytes : Bytes
+  moov_box : @boxes.MoovBox
+}
 
 ///|
 pub extend FinalizedBoxes with Debug::{to_repr}
@@ -127,14 +129,14 @@ priv struct FileTrackEntry {
 
 ///|
 /// 通常 MP4 ファイルを生成する muxer。
-pub struct Mp4FileMuxer {
-  priv options : Mp4FileMuxerOptions
-  priv initial_boxes_bytes : Bytes
-  priv mdat_box_offset : UInt64
-  priv mut next_position : UInt64
-  priv mut last_sample_kind : @bytes.TrackKind?
-  priv mut finalized : FinalizedBoxes?
-  priv tracks : Array[FileTrackEntry]
+struct Mp4FileMuxer {
+  options : Mp4FileMuxerOptions
+  initial_boxes_bytes : Bytes
+  mdat_box_offset : UInt64
+  mut next_position : UInt64
+  mut last_sample_kind : @bytes.TrackKind?
+  mut finalized : FinalizedBoxes?
+  tracks : Array[FileTrackEntry]
 }
 
 ///|
