@@ -1,9 +1,10 @@
 ///|
 /// AAC の Audio Object Type。
+#derive(Eq, Hash, Debug)
 pub(all) enum AudioObjectType {
   /// AAC-LC (2)
   AacLc
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend AudioObjectType with Eq::{equal, not_equal}
@@ -24,12 +25,13 @@ pub fn AudioObjectType::as_u8(self : AudioObjectType) -> UInt32 {
 
 ///|
 /// サンプリング周波数。
+#derive(Eq, Hash, Debug)
 pub struct SamplingFrequency {
   /// AAC の samplingFrequencyIndex（0..=12）。明示周波数の場合は 15
   index : UInt32
   /// 実効周波数（Hz）
   hz : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend SamplingFrequency with Eq::{equal, not_equal}
@@ -93,10 +95,11 @@ pub fn SamplingFrequency::hz(self : SamplingFrequency) -> UInt32 {
 
 ///|
 /// チャンネル構成。
+#derive(Eq, Hash, Debug)
 pub struct ChannelConfiguration {
   /// 1..=7
   value : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend ChannelConfiguration with Eq::{equal, not_equal}
@@ -142,6 +145,7 @@ pub fn ChannelConfiguration::as_u8(self : ChannelConfiguration) -> UInt32 {
 
 ///|
 /// AAC-LC の AudioSpecificConfig。
+#derive(Eq, Hash, Debug)
 pub struct AudioSpecificConfig {
   /// オブジェクトタイプ
   audio_object_type : AudioObjectType
@@ -149,7 +153,7 @@ pub struct AudioSpecificConfig {
   sampling_frequency : SamplingFrequency
   /// チャンネル構成
   channel_configuration : ChannelConfiguration
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend AudioSpecificConfig with Eq::{equal, not_equal}
@@ -239,12 +243,13 @@ pub fn encode_audio_specific_config(
 
 ///|
 /// ADTS の MPEG バージョン。
+#derive(Eq, Hash, Debug)
 pub(all) enum AdtsMpegVersion {
   /// MPEG-4
   Mpeg4
   /// MPEG-2
   Mpeg2
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend AdtsMpegVersion with Eq::{equal, not_equal}
@@ -257,6 +262,7 @@ pub extend AdtsMpegVersion with Debug::{to_repr}
 
 ///|
 /// ADTS ヘッダーの解析結果。
+#derive(Eq, Hash, Debug)
 pub struct AdtsHeader {
   /// MPEG バージョン
   mpeg_version : AdtsMpegVersion
@@ -272,7 +278,7 @@ pub struct AdtsHeader {
   original_copy : Bool
   /// home
   home : Bool
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend AdtsHeader with Eq::{equal, not_equal}
@@ -333,6 +339,7 @@ pub fn parse_adts_frame(
 
 ///|
 /// ADTS 組み立て時の設定。
+#derive(Eq, Hash, Debug)
 pub struct AdtsEncodeConfig {
   /// MPEG バージョン
   mpeg_version : AdtsMpegVersion
@@ -340,7 +347,7 @@ pub struct AdtsEncodeConfig {
   original_copy : Bool
   /// home
   home : Bool
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend AdtsEncodeConfig with Eq::{equal, not_equal}
@@ -400,6 +407,7 @@ pub fn wrap_raw_aac_in_adts(
 
 ///|
 /// `build_mp4a_box` の設定。
+#derive(Eq, Hash, Debug)
 pub struct Mp4aSampleEntryConfig {
   /// `es_id`（1 以上）
   es_id : UInt32
@@ -409,7 +417,7 @@ pub struct Mp4aSampleEntryConfig {
   max_bitrate : UInt32
   /// 平均ビットレート
   avg_bitrate : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Mp4aSampleEntryConfig with Eq::{equal, not_equal}

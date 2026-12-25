@@ -3,7 +3,6 @@ import {
   "gpui-mbt/mp4/demux" @mp4_demux,
   "moonbitlang/core/env",
   "moonbitlang/core/string",
-  "moonbitlang/async",
   "moonbitlang/async/fs",
 }
 

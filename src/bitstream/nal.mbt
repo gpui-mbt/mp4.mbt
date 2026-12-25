@@ -1,5 +1,6 @@
 ///|
 /// NAL 長フィールドのバイト数。
+#derive(Eq, Hash, Debug)
 pub(all) enum LengthSize {
   /// 1 バイト
   One
@@ -9,7 +10,7 @@ pub(all) enum LengthSize {
   Three
   /// 4 バイト
   Four
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend LengthSize with Eq::{equal, not_equal}

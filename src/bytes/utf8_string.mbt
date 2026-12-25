@@ -14,9 +14,10 @@
 ///   inspect(@bytes.Utf8String::default().get(), content="")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct Utf8String {
   value : String
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Utf8String with Eq::{equal, not_equal}
@@ -57,7 +58,7 @@ pub fn Utf8String::get(self : Utf8String) -> String {
 /// null 終端部分を含むバイト列へ変換する。
 pub fn Utf8String::into_null_terminated_bytes(self : Utf8String) -> Bytes {
   let buffer = Buffer::Buffer()
-  buffer.write_bytes(@utf8.encode(self.value))
+  buffer.write_bytesview(@utf8.encode(self.value))
   buffer.write_byte(b'\x00')
   buffer.to_bytes()
 }
@@ -100,7 +101,7 @@ pub impl Decode for Utf8String with fn decode(cursor : ReadCursor) -> Utf8String
   }
   let bytes = buffer.to_bytes()
   let value = try @utf8.decode(bytes[:]) catch {
-    @utf8.Malformed(_) =>
+    _ =>
       raise Mp4Error::invalid_input(
         "Invalid UTF-8 string: \{rust_debug_bytes(bytes)}",
       )

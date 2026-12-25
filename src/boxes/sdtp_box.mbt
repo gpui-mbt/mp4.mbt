@@ -17,10 +17,11 @@
 ///   inspect(flags.sample_has_redundancy().to_uint(), content="0")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct SdtpSampleFlags {
   /// 生 1 バイト値
   value : Byte
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend SdtpSampleFlags with Eq::{equal, not_equal}
@@ -119,10 +120,11 @@ pub extend SdtpSampleFlags with @bytes.Encode::{encode}
 ///   inspect(decoded.entries[0].get().to_uint(), content="16")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct SdtpBox {
   /// サンプル単位の依存関係フラグ列
   entries : Array[SdtpSampleFlags]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend SdtpBox with Eq::{equal, not_equal}

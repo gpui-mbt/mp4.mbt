@@ -3,6 +3,7 @@
 /// OpusSpecificBox class (親: [`OpusBox`])。上流 `DopsBox` に対応する。
 ///
 /// Opus のデコーダー設定を保持する。
+#derive(Eq, Hash, Debug)
 pub struct DopsBox {
   /// Opus のデコード後チャンネル数
   output_channel_count : UInt32
@@ -13,7 +14,7 @@ pub struct DopsBox {
   input_sample_rate : UInt32
   /// 出力ゲイン（Q7.8 固定小数点の dB。復号後に線形スケールで適用する）
   output_gain : Int16
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend DopsBox with Eq::{equal, not_equal}

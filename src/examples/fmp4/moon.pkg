@@ -4,7 +4,6 @@ import {
   "gpui-mbt/mp4/mux" @mp4_mux,
   "moonbitlang/core/env",
   "moonbitlang/core/string",
-  "moonbitlang/async",
   "moonbitlang/async/stdio",
   "moonbitlang/async/fs",
 }

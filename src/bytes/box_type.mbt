@@ -3,9 +3,10 @@
 ///
 /// 生 16 バイトをそのまま保持し、文字列化した結果からは復元しない
 /// （不明な usertype も lossless に扱えるようにするため）。
+#derive(Eq, Hash, Debug)
 pub struct Uuid {
   bytes : Bytes
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Uuid with Eq::{equal, not_equal}
@@ -63,12 +64,13 @@ pub fn Uuid::to_string(self : Uuid) -> String {
 ///
 /// 通常の 4 文字種別は [`FourCC`] で、`uuid` 拡張は [`Uuid`] で保持する。
 /// どちらの場合も生バイトを保持し、文字列化で失われない。
+#derive(Eq, Hash, Debug)
 pub(all) enum BoxType {
   /// 4 文字で表現される通常のボックス種別
   Normal(FourCC)
   /// `uuid` 拡張の 16 バイト種別
   Uuid(Uuid)
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend BoxType with Eq::{equal, not_equal}

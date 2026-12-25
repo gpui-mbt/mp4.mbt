@@ -40,10 +40,10 @@ priv struct PendingSample {
 /// 初期化セグメントは 1 回だけ処理でき、2 回目は `InvalidState` になる。
 /// メディアセグメントは 1 回の呼び出しにつき単一の `moof` + `mdat` ペアだけを
 /// 受け付ける。
-pub struct Fmp4SegmentDemuxer {
-  priv mut track_infos : Array[TrackInfo]
-  priv mut track_runtimes : Array[TrackRuntime]?
-  priv mut skipped_tracks : Array[SkippedTrack]
+struct Fmp4SegmentDemuxer {
+  mut track_infos : Array[TrackInfo]
+  mut track_runtimes : Array[TrackRuntime]?
+  mut skipped_tracks : Array[SkippedTrack]
 }
 
 ///|

@@ -1,5 +1,6 @@
 ///|
 /// [`CttsBox`] が保持するエントリー。
+#derive(Eq, Hash, Debug)
 pub struct CttsEntry {
   /// このエントリーが適用されるサンプル数
   sample_count : UInt32
@@ -7,7 +8,7 @@ pub struct CttsEntry {
   ///
   /// version 0 では非負値、version 1 では負値も許容される。
   sample_offset : Int64
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend CttsEntry with Eq::{equal, not_equal}
@@ -44,12 +45,13 @@ pub fn CttsEntry::new(
 ///   inspect(decoded.entries[0].sample_offset, content="-2")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct CttsBox {
   /// FullBox バージョン（0 または 1）
   version : UInt32
   /// エントリー列
   entries : Array[CttsEntry]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend CttsBox with Eq::{equal, not_equal}

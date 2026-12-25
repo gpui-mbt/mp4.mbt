@@ -16,12 +16,13 @@
 ///   inspect(@bytes.encode_to_bytes(decoded) == bytes, content="true")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct DrefBox {
   /// URL 形式のデータ参照を保持する `url ` ボックス（省略可）
   url_box : UrlBox?
   /// 上記のいずれにも該当しなかった子ボックス群（未知の box_type を含む）
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend DrefBox with Eq::{equal, not_equal}

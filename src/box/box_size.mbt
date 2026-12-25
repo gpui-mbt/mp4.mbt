@@ -7,12 +7,13 @@
 ///
 /// `size` フィールドは 1 のときも先頭 4 バイトに `1` が書かれ、実際の値は
 /// `largesize` 側に持つ（[`U64`] の `get` は `largesize` の値を返す）。
+#derive(Eq, Hash, Debug)
 pub(all) enum BoxSize {
   /// 32-bit の `size` フィールドで表されるサイズ
   U32(UInt32)
   /// `size==1` として 64-bit の `largesize` フィールドで表されるサイズ
   U64(UInt64)
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend BoxSize with Eq::{equal, not_equal}

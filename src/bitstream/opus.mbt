@@ -1,9 +1,10 @@
 ///|
 /// Opus のチャンネル数。
+#derive(Eq, Hash, Debug)
 pub struct ChannelCount {
   /// 1..=2（この実装がサポートする範囲）
   value : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend ChannelCount with Eq::{equal, not_equal}
@@ -31,6 +32,7 @@ pub fn ChannelCount::get(self : ChannelCount) -> UInt32 {
 
 ///|
 /// `build_opus_box` の設定。
+#derive(Eq, Hash, Debug)
 pub struct OpusSampleEntryConfig {
   /// チャンネル数
   channel_count : ChannelCount
@@ -40,7 +42,7 @@ pub struct OpusSampleEntryConfig {
   input_sample_rate : UInt32
   /// 出力ゲイン（Q7.8 dB）
   output_gain : Int16
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend OpusSampleEntryConfig with Eq::{equal, not_equal}

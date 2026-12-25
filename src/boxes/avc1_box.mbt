@@ -3,6 +3,7 @@
 /// 上流 `Avc1Box` に対応する。
 ///
 /// H.264 (AVC) 用のサンプルエントリー。`avcC` ボックスを必須の子として持つ。
+#derive(Eq, Hash, Debug)
 pub struct Avc1Box {
   /// 映像系サンプルエントリー共通フィールド
   visual : VisualSampleEntryFields
@@ -10,7 +11,7 @@ pub struct Avc1Box {
   avcc_box : AvccBox
   /// 上記のいずれにも該当しなかった子ボックス群（未知の box_type を含む）
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Avc1Box with Eq::{equal, not_equal}

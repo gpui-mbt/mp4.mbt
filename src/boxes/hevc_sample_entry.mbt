@@ -51,6 +51,7 @@ fn encode_hevc_sample_entry(
 ///
 /// `hev1` はパラメータセット（VPS / SPS / PPS）がサンプル中に in-band で
 /// 現れうる場合に使う。
+#derive(Eq, Hash, Debug)
 pub struct Hev1Box {
   /// 映像系サンプルエントリー共通フィールド
   visual : VisualSampleEntryFields
@@ -58,7 +59,7 @@ pub struct Hev1Box {
   hvcc_box : HvccBox
   /// 上記のいずれにも該当しなかった子ボックス群（未知の box_type を含む）
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Hev1Box with Eq::{equal, not_equal}
@@ -143,6 +144,7 @@ pub extend Hev1Box with @box.BaseBox::{box_type, is_unknown_box, children}
 ///
 /// `hvc1` はパラメータセット（VPS / SPS / PPS）が全て `hvcC` の
 /// out-of-band に格納される場合に使う。
+#derive(Eq, Hash, Debug)
 pub struct Hvc1Box {
   /// 映像系サンプルエントリー共通フィールド
   visual : VisualSampleEntryFields
@@ -150,7 +152,7 @@ pub struct Hvc1Box {
   hvcc_box : HvccBox
   /// 上記のいずれにも該当しなかった子ボックス群（未知の box_type を含む）
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Hvc1Box with Eq::{equal, not_equal}

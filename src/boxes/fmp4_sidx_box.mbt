@@ -3,6 +3,7 @@
 ///
 /// メディアセグメントへの参照情報を保持する。上流 `SidxBox` に対応する。
 /// version 0 は 32-bit、version 1 は 64-bit の presentation time / offset を持つ。
+#derive(Eq, Hash, Debug)
 pub struct SidxBox {
   /// 参照対象のストリーム識別子（通常は track_id）
   reference_id : UInt32
@@ -14,7 +15,7 @@ pub struct SidxBox {
   first_offset : UInt64
   /// サブセグメント参照列
   references : Array[SidxReference]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend SidxBox with Eq::{equal, not_equal}
@@ -193,6 +194,7 @@ pub extend SidxBox with @box.FullBox::{full_box_version, full_box_flags}
 
 ///|
 /// [`SidxBox`] の 1 サブセグメント参照。
+#derive(Eq, Hash, Debug)
 pub struct SidxReference {
   /// true なら sidx への参照、false ならメディアセグメントへの参照
   reference_type : Bool
@@ -206,7 +208,7 @@ pub struct SidxReference {
   sap_type : UInt32
   /// SAP までのデルタ時間
   sap_delta_time : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend SidxReference with Eq::{equal, not_equal}

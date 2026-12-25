@@ -31,6 +31,8 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mooncakes dependencies
+        run: moon update
       - name: Record toolchain versions
         run: moon version --all
       - name: moon check
@@ -49,6 +51,8 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mooncakes dependencies
+        run: moon update
       - name: Record toolchain versions
         run: moon version --all
       - name: moon test
@@ -63,6 +67,8 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mooncakes dependencies
+        run: moon update
       - name: Check formatting (no diff allowed)
         run: moon fmt --check
 
@@ -75,6 +81,8 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mooncakes dependencies
+        run: moon update
       - name: Regenerate .mbti and require no diff
         run: |
           moon info
@@ -91,7 +99,7 @@ jobs:
       - name: Install pinned Rust toolchain
         run: rustup show && cargo --version
       - name: Cache cargo registry and git dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/registry
@@ -105,6 +113,8 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mooncakes dependencies
+        run: moon update
       - name: Verify fixture hashes and golden determinism
         run: moon run tools/oracle/regenerate_fixtures.mbtx -- --check
       - name: Regenerate oracle case tables
@@ -155,6 +165,8 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mooncakes dependencies
+        run: moon update
       - name: Record toolchain versions
         run: moon version --all
       - name: Run demux example on checked-in fixtures
@@ -173,10 +185,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Install Rust WebAssembly target
+        run: rustup target add wasm32-unknown-unknown --toolchain "$RUSTUP_TOOLCHAIN"
       - name: Set up MoonBit
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mooncakes dependencies
+        run: moon update
       - name: Build web demo bundle + static assets
         run: sh web/build.sh
       - name: Smoke-test the ESM bundle in Node
@@ -191,10 +207,10 @@ jobs:
             if (mp4.mp4dump_state(s) !== "cancelled") throw new Error("cancel failed");
             if (mp4.mp4dump_next_request(s) !== "") throw new Error("request after cancel");
             import * as tx from "./web/dist/transcode-core.js";
-            const s = tx.webtranscode_create(640, 480, 1000000);
-            if (tx.webtranscode_state(s) !== "ready") throw new Error("transcode state");
-            tx.webtranscode_finalize(s);
-            if (!tx.webtranscode_error_json(s).includes("sample entry")) throw new Error("transcode error");
+            const encoder = tx.webtranscode_create(640, 480, 1000000);
+            if (tx.webtranscode_state(encoder) !== "ready") throw new Error("transcode state");
+            if (tx.webtranscode_finalize(encoder) !== "") throw new Error("unexpected output");
+            if (!tx.webtranscode_error_json(encoder).includes("no samples have been added")) throw new Error("transcode error");
             console.log("web bundle smoke: ok");
           '
 
@@ -203,12 +219,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Install Rust WebAssembly target
+        run: rustup target add wasm32-unknown-unknown --toolchain "$RUSTUP_TOOLCHAIN"
       - name: Set up MoonBit
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Resolve Mooncakes dependencies
+        run: moon update
       - name: Cache cargo registry and git dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/registry
@@ -216,14 +236,12 @@ jobs:
           key: cargo-${{ runner.os }}-${{ hashFiles('tools/lab-oracle/Cargo.lock') }}
           restore-keys: cargo-${{ runner.os }}-
       - name: Build bundle + wasm oracle
-        # rust-toolchain.toml (1.94.0 + wasm32-unknown-unknown target) is
-        # resolved inside tools/lab-oracle by rustup automatically.
         run: sh web/build.sh
       - name: Run diff lab over all manifest fixtures
         run: node web/run_lab.mjs
       - name: Upload lab reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: diff-lab-reports
           path: web/lab-out/

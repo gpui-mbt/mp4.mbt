@@ -12,10 +12,11 @@
 ///   inspect(box.payload.length(), content="4")
 /// }
 /// ```
+#derive(Eq, Debug)
 pub struct FreeBox {
   /// この `free` ボックスのペイロード
   payload : Bytes
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend FreeBox with Eq::{equal, not_equal}

@@ -1,3 +1,13 @@
+----
+import {
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "moonbitlang/async",
+  "moonbitlang/async/fs",
+  "moonbitlang/async/shell",
+}
+----
+
 // Regenerates and verifies the Rust oracle golden files for mp4.mbt.
 //
 // Usage (from the repository root):
@@ -13,13 +23,6 @@
 // A missing fixture or oracle failure is reported as a failure; it is never
 // silently treated as "no difference".
 
-import {
-  "moonbitlang/core/env",
-  "moonbitlang/core/json",
-  "moonbitlang/async",
-  "moonbitlang/async/fs",
-  "moonbitlang/async/shell",
-}
 
 fn json_object(value : Json) -> Map[String, Json] raise {
   match value {

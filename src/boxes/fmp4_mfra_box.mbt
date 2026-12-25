@@ -3,12 +3,13 @@
 ///
 /// ランダムアクセス用のインデックスを保持する。上流 `MfraBox` に対応する。
 /// 末尾の `mfro` は必須。
+#derive(Eq, Hash, Debug)
 pub struct MfraBox {
   /// トラックごとの `tfra`
   tfra_boxes : Array[TfraBox]
   /// この `mfra` のサイズを保持する `mfro`
   mfro_box : MfroBox
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend MfraBox with Eq::{equal, not_equal}
@@ -92,6 +93,7 @@ pub extend MfraBox with @box.BaseBox::{box_type, is_unknown_box, children}
 
 ///|
 /// [`TfraBox`] の 1 エントリー。
+#derive(Eq, Hash, Debug)
 pub struct TfraEntry {
   /// このエントリーが指すサンプルの presentation time（media timescale 単位）
   time : UInt64
@@ -103,7 +105,7 @@ pub struct TfraEntry {
   trun_number : UInt32
   /// 該当 `trun` 内のサンプル番号（1 始まり）
   sample_number : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend TfraEntry with Eq::{equal, not_equal}
@@ -128,6 +130,7 @@ pub fn TfraEntry::new(
 
 ///|
 /// 【ISO/IEC 14496-12】TrackFragmentRandomAccessBox（`tfra`）。
+#derive(Eq, Hash, Debug)
 pub struct TfraBox {
   /// デコード時の FullBox バージョン（0 または 1）
   version : UInt32
@@ -141,7 +144,7 @@ pub struct TfraBox {
   length_size_of_sample_num : UInt32
   /// エントリー列
   entries : Array[TfraEntry]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend TfraBox with Eq::{equal, not_equal}
@@ -339,10 +342,11 @@ pub extend TfraBox with @box.FullBox::{full_box_version, full_box_flags}
 
 ///|
 /// [ISO/IEC 14496-12] MovieFragmentRandomAccessOffsetBox（`mfro`）。
+#derive(Eq, Hash, Debug)
 pub struct MfroBox {
   /// `mfra` ボックスのサイズ
   size : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend MfroBox with Eq::{equal, not_equal}

@@ -20,6 +20,7 @@
 ///   )
 /// }
 /// ```
+#derive(Debug)
 pub struct FtypBox {
   /// ファイルの主要な準拠仕様を示すブランド
   major_brand : @bytes.FourCC
@@ -27,7 +28,7 @@ pub struct FtypBox {
   minor_version : UInt32
   /// このファイルが同時に満たすブランド群
   compatible_brands : Array[@bytes.FourCC]
-} derive(Debug)
+}
 
 ///|
 pub extend FtypBox with Debug::{to_repr}

@@ -15,12 +15,13 @@
 ///   inspect(@bytes.encode_to_bytes(decoded) == bytes, content="true")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct EdtsBox {
   /// 編集リストを保持する `elst` ボックス（省略可）
   elst_box : ElstBox?
   /// 上記のいずれにも該当しなかった子ボックス群（未知の box_type を含む）
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend EdtsBox with Eq::{equal, not_equal}

@@ -2,6 +2,7 @@
 /// [ISO/IEC 14496-12] MovieFragmentBox（`moof`）。
 ///
 /// fMP4 のメディアセグメントを構成する。上流 `MoofBox` に対応する。
+#derive(Eq, Hash, Debug)
 pub struct MoofBox {
   /// フラグメントのシーケンス番号を保持する `mfhd`
   mfhd_box : MfhdBox
@@ -9,7 +10,7 @@ pub struct MoofBox {
   traf_boxes : Array[TrafBox]
   /// 未知の子ボックス
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend MoofBox with Eq::{equal, not_equal}
@@ -108,10 +109,11 @@ pub extend MoofBox with @box.BaseBox::{box_type, is_unknown_box, children}
 
 ///|
 /// [ISO/IEC 14496-12] MovieFragmentHeaderBox（`mfhd`）(親: [`MoofBox`])。
+#derive(Eq, Hash, Debug)
 pub struct MfhdBox {
   /// フラグメントの通番（1 始まり）
   sequence_number : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend MfhdBox with Eq::{equal, not_equal}
@@ -191,6 +193,7 @@ pub extend MfhdBox with @box.FullBox::{full_box_version, full_box_flags}
 
 ///|
 /// [ISO/IEC 14496-12] TrackFragmentBox（`traf`）(親: [`MoofBox`])。
+#derive(Eq, Hash, Debug)
 pub struct TrafBox {
   /// トラックフラグメントヘッダー
   tfhd_box : TfhdBox
@@ -200,7 +203,7 @@ pub struct TrafBox {
   trun_boxes : Array[TrunBox]
   /// 未知の子ボックス
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend TrafBox with Eq::{equal, not_equal}
@@ -342,6 +345,7 @@ pub const TFHD_FLAG_DEFAULT_BASE_IS_MOOF : UInt32 = 0x020000U
 /// [ISO/IEC 14496-12] TrackFragmentHeaderBox（`tfhd`）(親: [`TrafBox`])。
 ///
 /// 7 種類の flags に対応する省略可能フィールドを持つ。上流 `TfhdBox` に対応する。
+#derive(Eq, Hash, Debug)
 pub struct TfhdBox {
   /// トラック ID
   track_id : UInt32
@@ -359,7 +363,7 @@ pub struct TfhdBox {
   duration_is_empty : Bool
   /// `base_data_offset` の既定値を moof の先頭にするかどうか
   default_base_is_moof : Bool
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend TfhdBox with Eq::{equal, not_equal}
@@ -552,12 +556,13 @@ pub extend TfhdBox with @box.FullBox::{full_box_version, full_box_flags}
 /// [ISO/IEC 14496-12] TrackFragmentBaseMediaDecodeTimeBox（`tfdt`）(親: [`TrafBox`])。
 ///
 /// version 0 は 32-bit、version 1 は 64-bit の base media decode time を持つ。
+#derive(Eq, Hash, Debug)
 pub struct TfdtBox {
   /// デコード時の FullBox バージョン（0 または 1）
   version : UInt32
   /// このトラックフラグメントの最初のサンプルの DTS
   base_media_decode_time : UInt64
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend TfdtBox with Eq::{equal, not_equal}
@@ -685,6 +690,7 @@ pub const TRUN_MAX_SAMPLES_WITHOUT_DATA : UInt32 = 16777216U
 /// [`TrunBox`] の 1 サンプル分の情報。
 ///
 /// per-sample フィールドの `Option` の有無は run 全体で一致していなければならない。
+#derive(Eq, Hash, Debug)
 pub struct TrunSample {
   /// このサンプルの尺（省略時は `tfhd` / `trex` の既定値）
   duration : UInt32?
@@ -694,7 +700,7 @@ pub struct TrunSample {
   flags : SampleFlags?
   /// CTS - DTS（省略時は 0 とみなす）
   composition_time_offset : Int64?
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend TrunSample with Eq::{equal, not_equal}
@@ -720,6 +726,7 @@ pub fn TrunSample::new(
 /// [ISO/IEC 14496-12] TrackRunBox（`trun`）(親: [`TrafBox`])。
 ///
 /// flags に応じて per-sample フィールドを持つ。上流 `TrunBox` に対応する。
+#derive(Eq, Hash, Debug)
 pub struct TrunBox {
   /// この run の基準位置からの相対バイトオフセット
   data_offset : Int32?
@@ -727,7 +734,7 @@ pub struct TrunBox {
   first_sample_flags : SampleFlags?
   /// サンプル列
   samples : Array[TrunSample]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend TrunBox with Eq::{equal, not_equal}

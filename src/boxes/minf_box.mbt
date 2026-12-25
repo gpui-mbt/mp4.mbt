@@ -34,6 +34,7 @@
 ///   inspect(@bytes.encode_to_bytes(decoded) == bytes, content="true")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct MinfBox {
   /// [`MediaHeader`] を保持する
   ///
@@ -47,7 +48,7 @@ pub struct MinfBox {
   stbl_box : StblBox
   /// 上記のいずれにも該当しなかった子ボックス群（未知の box_type を含む）
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend MinfBox with Eq::{equal, not_equal}

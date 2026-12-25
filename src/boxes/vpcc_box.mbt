@@ -3,6 +3,7 @@
 /// (親: [`Vp08Box`], [`Vp09Box`])。上流 `VpccBox` に対応する。
 ///
 /// VP8 / VP9 のコーデック設定を保持する FullBox（version 1）。
+#derive(Eq, Hash, Debug)
 pub struct VpccBox {
   /// VP コーデックのプロファイル
   profile : UInt32
@@ -22,7 +23,7 @@ pub struct VpccBox {
   matrix_coefficients : UInt32
   /// コーデック初期化データ（VP8 / VP9 は仕様上は常に空バイト列）
   codec_initialization_data : Bytes
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend VpccBox with Eq::{equal, not_equal}

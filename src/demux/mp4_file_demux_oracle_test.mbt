@@ -113,41 +113,6 @@ fn demux_sample_line(sample : @demux.Sample) -> String {
 }
 
 ///|
-/// `next_sample` / `prev_sample` の呼び出しを `Result` に写すヘルパー。
-fn next_sample_result(
-  demuxer : @demux.Mp4FileDemuxer,
-) -> Result[@demux.Sample?, @demux.DemuxError] {
-  try Ok(demuxer.next_sample()) catch {
-    e => Err(e)
-  } noraise {
-    v => v
-  }
-}
-
-///|
-fn prev_sample_result(
-  demuxer : @demux.Mp4FileDemuxer,
-) -> Result[@demux.Sample?, @demux.DemuxError] {
-  try Ok(demuxer.prev_sample()) catch {
-    e => Err(e)
-  } noraise {
-    v => v
-  }
-}
-
-///|
-fn seek_result(
-  demuxer : @demux.Mp4FileDemuxer,
-  position : @demux.Duration,
-) -> Result[Unit, @demux.DemuxError] {
-  try Ok(demuxer.seek(position)) catch {
-    e => Err(e)
-  } noraise {
-    v => v
-  }
-}
-
-///|
 /// oracle の `drive_demux_case` に対応する。
 ///
 /// 要求範囲だけを供給して初期化し、トラック一覧・前方サンプル列・
@@ -188,7 +153,7 @@ fn drive_demux_case(
       samples_error = "classification=input_required,reason=sample enumeration did not terminate"
       break
     }
-    match next_sample_result(demuxer) {
+    match (Ok(demuxer.next_sample()) catch { e => Err(e) }) {
       Ok(Some(sample)) => samples.push(demux_sample_line(sample))
       Ok(None) => samples_done = true
       Err(e) => {
@@ -205,7 +170,7 @@ fn drive_demux_case(
       prev_error = "classification=input_required,reason=sample enumeration did not terminate"
       break
     }
-    match prev_sample_result(demuxer) {
+    match (Ok(demuxer.prev_sample()) catch { e => Err(e) }) {
       Ok(Some(sample)) => prev_samples.push(demux_sample_line(sample))
       Ok(None) => prev_done = true
       Err(e) => {
@@ -219,10 +184,10 @@ fn drive_demux_case(
     let expected = match @demux.Duration::new(probe.secs, probe.nanos) {
       None => "error:duration out of range"
       Some(position) =>
-        match seek_result(demuxer, position) {
+        match (Ok(demuxer.seek(position)) catch { e => Err(e) }) {
           Err(e) => "error:\{demux_error_line(e)}"
           Ok(_) =>
-            match next_sample_result(demuxer) {
+            match (Ok(demuxer.next_sample()) catch { e => Err(e) }) {
               Ok(Some(sample)) => demux_sample_line(sample)
               Ok(None) => "none"
               Err(e) => "error:\{demux_error_line(e)}"

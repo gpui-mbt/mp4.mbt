@@ -18,6 +18,7 @@
 ///   inspect(nodes[0].children()[0].box_type().to_string(), content="trak")
 /// }
 /// ```
+#derive(Debug)
 pub struct BoxNode {
   /// ボックス種別
   box_type : @bytes.BoxType
@@ -31,7 +32,7 @@ pub struct BoxNode {
   total_size : UInt64
   /// 子ボックス（子を持たない種別では空）
   children : Array[BoxNode]
-} derive(Debug)
+}
 
 ///|
 pub extend BoxNode with Debug::{to_repr}

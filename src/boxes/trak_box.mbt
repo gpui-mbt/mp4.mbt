@@ -65,6 +65,7 @@
 ///   inspect(@bytes.encode_to_bytes(decoded) == bytes, content="true")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct TrakBox {
   /// このトラックの `tkhd` ボックス
   tkhd_box : TkhdBox
@@ -74,7 +75,7 @@ pub struct TrakBox {
   mdia_box : MdiaBox
   /// 上記のいずれにも該当しなかった子ボックス群（未知の box_type を含む）
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend TrakBox with Eq::{equal, not_equal}

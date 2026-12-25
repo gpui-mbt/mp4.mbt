@@ -17,12 +17,13 @@
 ///   inspect(@bytes.encode_to_bytes(decoded) == bytes, content="true")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct DinfBox {
   /// データ参照を保持する `dref` ボックス
   dref_box : DrefBox
   /// 上記のいずれにも該当しなかった子ボックス群（未知の box_type を含む）
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend DinfBox with Eq::{equal, not_equal}

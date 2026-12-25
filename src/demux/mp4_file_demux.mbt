@@ -2,6 +2,7 @@
 /// MP4 ファイル内のメディアトラックの情報。
 ///
 /// 上流 `TrackInfo` に対応する。
+#derive(Eq, Hash, Debug)
 pub(all) struct TrackInfo {
   /// トラック ID
   track_id : UInt32
@@ -16,7 +17,7 @@ pub(all) struct TrackInfo {
   duration : UInt64
   /// トラックで使用されているタイムスケール
   timescale : @bytes.NonZeroU32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend TrackInfo with Eq::{equal, not_equal}
@@ -32,10 +33,11 @@ pub extend TrackInfo with Debug::{to_repr}
 ///
 /// 上流 `core::time::Duration` に対応する。`nanos` は 1 秒未満の部分であり、
 /// `0 <= nanos < 1_000_000_000` を満たす値だけが構築できる。
-pub struct Duration {
-  priv secs : UInt64
-  priv nanos : UInt32
-} derive(Eq, Hash, Debug)
+#derive(Eq, Hash, Debug)
+struct Duration {
+  secs : UInt64
+  nanos : UInt32
+}
 
 ///|
 pub extend Duration with Eq::{equal, not_equal}
@@ -93,6 +95,7 @@ pub fn Duration::subsec_nanos(self : Duration) -> UInt32 {
 /// 上流 `Sample<'a>` に対応する。上流では `track` と `sample_entry` は
 /// デマルチプレクサ内部への参照だが、MoonBit 側では値として保持する
 /// （`TrackInfo` は不変値、`SampleEntry` はデコード済みの共有値）。
+#derive(Debug)
 pub(all) struct Sample {
   /// サンプルが属するトラックの情報
   track : TrackInfo
@@ -122,7 +125,7 @@ pub(all) struct Sample {
   /// `ctts` ボックスが存在する場合に設定される。
   /// `ctts` ボックスがない場合は `None` となる。
   composition_time_offset : Int64?
-} derive(Debug)
+}
 
 ///|
 pub extend Sample with Debug::{to_repr}
@@ -170,11 +173,11 @@ priv struct TrackState {
 ///   assert_eq(required.size, Some(32))
 /// }
 /// ```
-pub struct Mp4FileDemuxer {
-  priv mut phase : DemuxPhase
-  priv track_infos : Array[TrackInfo]
-  priv tracks : Array[TrackState]
-  priv mut handle_input_error : DemuxError?
+struct Mp4FileDemuxer {
+  mut phase : DemuxPhase
+  track_infos : Array[TrackInfo]
+  tracks : Array[TrackState]
+  mut handle_input_error : DemuxError?
 }
 
 ///|

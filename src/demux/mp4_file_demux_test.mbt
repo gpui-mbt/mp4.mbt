@@ -22,32 +22,20 @@ test "required_input starts with the 32 byte box header" {
 }
 
 ///|
-/// `tracks` の呼び出しを `Result` に写すヘルパー。
-fn tracks_result(
-  demuxer : @demux.Mp4FileDemuxer,
-) -> Result[ArrayView[@demux.TrackInfo], @demux.DemuxError] {
-  try Ok(demuxer.tracks()) catch {
-    e => Err(e)
-  } noraise {
-    v => v
-  }
-}
-
-///|
 test "tracks and samples require initialization input" {
   let demuxer = @demux.Mp4FileDemuxer::new()
-  match tracks_result(demuxer) {
+  match (Ok(demuxer.tracks()) catch { e => Err(e) }) {
     Err(@demux.InputRequired(required)) => {
       assert_eq(required.position, 0)
       assert_eq(required.size, Some(32))
     }
     _ => abort("expected InputRequired")
   }
-  match next_sample_result(demuxer) {
+  match (Ok(demuxer.next_sample()) catch { e => Err(e) }) {
     Err(@demux.InputRequired(_)) => ()
     _ => abort("expected InputRequired")
   }
-  match prev_sample_result(demuxer) {
+  match (Ok(demuxer.prev_sample()) catch { e => Err(e) }) {
     Err(@demux.InputRequired(_)) => ()
     _ => abort("expected InputRequired")
   }
@@ -63,12 +51,12 @@ test "unsatisfied input is reported once as DecodeError then InputRequired" {
   assert_eq(demuxer.required_input(), None)
 
   // エラーは一度だけ取り出される（上流の take() と同じ挙動）
-  match tracks_result(demuxer) {
+  match (Ok(demuxer.tracks()) catch { e => Err(e) }) {
     Err(@demux.DecodeError(_)) => ()
     _ => abort("expected the stored DecodeError")
   }
   // 2 回目以降は required_input の状態から InputRequired になる
-  match tracks_result(demuxer) {
+  match (Ok(demuxer.tracks()) catch { e => Err(e) }) {
     Err(@demux.InputRequired(required)) => assert_eq(required.position, 0)
     _ => abort("expected InputRequired after the error was taken")
   }
@@ -83,12 +71,12 @@ test "a single input covering the whole file initializes the demuxer" {
   let demuxer = @demux.Mp4FileDemuxer::new()
   demuxer.handle_input(@demux.Input::{ position: 0, data: case.input[:], })
   assert_eq(demuxer.required_input(), None)
-  match tracks_result(demuxer) {
+  match (Ok(demuxer.tracks()) catch { e => Err(e) }) {
     Ok(found) => assert_eq(found.length(), 0)
     _ => abort("expected successful initialization")
   }
   // トラックがないのでサンプルも即座に空になる
-  match next_sample_result(demuxer) {
+  match (Ok(demuxer.next_sample()) catch { e => Err(e) }) {
     Ok(None) => ()
     _ => abort("expected no samples")
   }
@@ -127,7 +115,7 @@ test "next_sample walks every sample once then returns None" {
   }
   assert_true(first_entry_seen)
   assert_eq(count, 7)
-  match next_sample_result(demuxer) {
+  match (Ok(demuxer.next_sample()) catch { e => Err(e) }) {
     Ok(None) => ()
     _ => abort("expected the sample stream to stay exhausted")
   }

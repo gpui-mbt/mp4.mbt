@@ -48,6 +48,7 @@
 ///   inspect(@bytes.encode_to_bytes(decoded) == bytes, content="true")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct MdiaBox {
   /// メディア固有のヘッダー情報を保持する `mdhd` ボックス
   mdhd_box : MdhdBox
@@ -57,7 +58,7 @@ pub struct MdiaBox {
   minf_box : MinfBox
   /// 上記のいずれにも該当しなかった子ボックス群（未知の box_type を含む）
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend MdiaBox with Eq::{equal, not_equal}

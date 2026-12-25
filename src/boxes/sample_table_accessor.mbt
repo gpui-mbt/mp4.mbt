@@ -51,18 +51,18 @@
 ///   inspect(second.timestamp(), content="10")
 /// }
 /// ```
-pub struct SampleTableAccessor {
-  priv stbl_box : StblBox
-  priv chunk_count : UInt32
-  priv sample_count : UInt32
+struct SampleTableAccessor {
+  stbl_box : StblBox
+  chunk_count : UInt32
+  sample_count : UInt32
   /// (累計サンプル数, 尺, 累計尺) の run-length エントリー列
-  priv sample_durations : Array[(UInt32, UInt32, UInt64)]
+  sample_durations : Array[(UInt32, UInt32, UInt64)]
   /// (累計サンプル数, オフセット) の run-length エントリー列（`ctts` がない場合は `None`）
-  priv sample_composition_offsets : Array[(UInt32, Int64)]?
+  sample_composition_offsets : Array[(UInt32, Int64)]?
   /// チャンク先頭のサンプルインデックス（1 始まり）
-  priv sample_index_offsets : Array[@bytes.NonZeroU32]
+  sample_index_offsets : Array[@bytes.NonZeroU32]
   /// 各サンプルのデータ開始位置（`stsz` が [`StszBox::Variable`] のときだけ構築する）
-  priv sample_data_offsets : Array[UInt64]
+  sample_data_offsets : Array[UInt64]
 }
 
 ///|
@@ -463,7 +463,7 @@ pub fn SampleTableAccessor::samples(
   self : SampleTableAccessor,
 ) -> Iter[SampleAccessor] {
   let mut i : UInt32 = 0U
-  Iter::new(fn() -> SampleAccessor? {
+  Iter(fn() -> SampleAccessor? {
     if i < self.sample_count {
       let accessor = SampleAccessor::{
         table: self,
@@ -483,7 +483,7 @@ pub fn SampleTableAccessor::chunks(
   self : SampleTableAccessor,
 ) -> Iter[ChunkAccessor] {
   let mut i : UInt32 = 0U
-  Iter::new(fn() -> ChunkAccessor? {
+  Iter(fn() -> ChunkAccessor? {
     if i < self.chunk_count {
       let accessor = ChunkAccessor::{
         table: self,
@@ -515,7 +515,7 @@ pub(all) suberror SampleTableAccessorError {
     /// [`SttsBox`] とは異なるサンプル数を表しているボックスの種別
     other_box_type~ : @bytes.BoxType,
     /// `other_box_type` 準拠のサンプル数
-    other_sample_count~ : UInt32
+    other_sample_count~ : UInt32,
   )
   /// [`StscBox`] の最初のエントリのチャンクインデックスが 1 ではない
   /// 実際の最初のチャンクインデックスの値
@@ -525,7 +525,7 @@ pub(all) suberror SampleTableAccessorError {
   LastChunkIndexIsTooLarge(
     max_chunk_index~ : @bytes.NonZeroU32,
     /// [`StscBox`] の最後のエントリのチャンクインデックス
-    last_chunk_index~ : @bytes.NonZeroU32
+    last_chunk_index~ : @bytes.NonZeroU32,
   )
   /// [`StscBox`] が存在しないサンプルエントリーを参照している
   /// [`StscEntry`] のインデックス
@@ -534,7 +534,7 @@ pub(all) suberror SampleTableAccessorError {
     /// 存在しないサンプルエントリーのインデックス
     sample_description_index~ : @bytes.NonZeroU32,
     /// サンプルエントリーの総数
-    sample_entry_count~ : UInt32
+    sample_entry_count~ : UInt32,
   )
   /// [`StscBox`] のチャンクインデックスが単調増加していない
   ChunkIndicesNotMonotonicallyIncreasing
@@ -548,7 +548,7 @@ pub(all) suberror SampleTableAccessorError {
     /// オーバーフロー直前までの累計サンプル数
     accumulated_sample_count~ : UInt32,
     /// 加算しようとしたエントリのサンプル数
-    entry_sample_count~ : UInt32
+    entry_sample_count~ : UInt32,
   )
   /// サンプルデータのバイト位置の累計が u64 の範囲を超えた
   /// オフセットの累計がオーバーフローした時点で処理していたサンプルのインデックス
@@ -557,7 +557,7 @@ pub(all) suberror SampleTableAccessorError {
     /// オーバーフロー直前までの累計バイト位置（このサンプルの開始位置）
     accumulated_offset~ : UInt64,
     /// 加算しようとしたサンプルのデータサイズ
-    sample_data_size~ : UInt32
+    sample_data_size~ : UInt32,
   )
 }
 
@@ -570,7 +570,7 @@ pub fn SampleTableAccessorError::to_string(
     InconsistentSampleCount(
       stts_sample_count~,
       other_box_type~,
-      other_sample_count~
+      other_sample_count~,
     ) =>
       "Sample count in `stts` box is \{stts_sample_count}, but `\{other_box_type.to_string()}` has sample count \{other_sample_count}"
     FirstChunkIndexIsNotOne(actual_chunk_index~) =>
@@ -580,7 +580,7 @@ pub fn SampleTableAccessorError::to_string(
     MissingSampleEntry(
       stsc_entry_index~,
       sample_description_index~,
-      sample_entry_count~
+      sample_entry_count~,
     ) =>
       "\{stsc_entry_index}-th entry in `stsc` box refers to a missing sample entry \{sample_description_index.get()} (sample entry count is \{sample_entry_count})"
     ChunkIndicesNotMonotonicallyIncreasing =>
@@ -590,13 +590,13 @@ pub fn SampleTableAccessorError::to_string(
     SampleCountOverflow(
       box_type~,
       accumulated_sample_count~,
-      entry_sample_count~
+      entry_sample_count~,
     ) =>
       "Total sample count in `\{box_type.to_string()}` box overflows u32 (accumulated \{accumulated_sample_count}, adding \{entry_sample_count})"
     SampleDataOffsetOverflow(
       sample_index~,
       accumulated_offset~,
-      sample_data_size~
+      sample_data_size~,
     ) =>
       "Sample data offset overflows u64 at sample \{sample_index.get()} (accumulated \{accumulated_offset}, adding \{sample_data_size})"
   }
@@ -604,9 +604,9 @@ pub fn SampleTableAccessorError::to_string(
 
 ///|
 /// [`StblBox`] 内の個々のサンプルの情報を取得するための構造体。
-pub struct SampleAccessor {
-  priv table : SampleTableAccessor
-  priv index : @bytes.NonZeroU32
+struct SampleAccessor {
+  table : SampleTableAccessor
+  index : @bytes.NonZeroU32
 }
 
 ///|
@@ -758,9 +758,9 @@ pub fn SampleAccessor::chunk(self : SampleAccessor) -> ChunkAccessor {
 
 ///|
 /// [`StblBox`] 内の個々のチャンクの情報を取得するための構造体。
-pub struct ChunkAccessor {
-  priv table : SampleTableAccessor
-  priv index : @bytes.NonZeroU32
+struct ChunkAccessor {
+  table : SampleTableAccessor
+  index : @bytes.NonZeroU32
 }
 
 ///|
@@ -806,7 +806,7 @@ pub fn ChunkAccessor::samples(self : ChunkAccessor) -> Iter[SampleAccessor] {
     .reinterpret_as_int() -
     1]
   let mut i : UInt32 = 0U
-  Iter::new(fn() -> SampleAccessor? {
+  Iter(fn() -> SampleAccessor? {
     if i < count {
       let sample_index = nonzero_u32_saturating_add(sample_index_offset, i)
       i = i + 1U

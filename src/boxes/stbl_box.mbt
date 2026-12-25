@@ -32,6 +32,7 @@
 ///   }
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct StblBox {
   /// サンプルエントリー（コーデック情報等）を保持する `stsd` ボックス
   stsd_box : StsdBox
@@ -53,7 +54,7 @@ pub struct StblBox {
   sdtp_box : SdtpBox?
   /// 上記のいずれにも該当しなかった子ボックス群（未知の box_type を含む）
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend StblBox with Eq::{equal, not_equal}

@@ -11,10 +11,11 @@
 ///   inspect(flags.sample_is_non_sync_sample(), content="false")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct SampleFlags {
   /// 生の 32-bit 値
   value : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend SampleFlags with Eq::{equal, not_equal}

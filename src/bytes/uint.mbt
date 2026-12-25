@@ -18,11 +18,12 @@
 ///   inspect(@bytes.Uint::new(8UL, bits=3, offset=0) is None, content="true")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct Uint {
   value : UInt64
   bits : Int32
   offset : Int32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend Uint with Eq::{equal, not_equal}

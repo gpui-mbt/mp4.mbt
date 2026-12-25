@@ -6,16 +6,16 @@
 
 ///|
 /// 変換セッション。
-pub struct WebTranscodeSession {
-  priv muxer : @mp4_mux.Mp4FileMuxer
-  priv initial : Bytes
-  priv mut entry : @boxes.SampleEntry?
-  priv width : UInt32
-  priv height : UInt32
-  priv timescale : @bytes.NonZeroU32
-  priv mut payload : Bytes
-  priv mut count : UInt32
-  priv mut error : String?
+struct WebTranscodeSession {
+  muxer : @mp4_mux.Mp4FileMuxer
+  initial : Bytes
+  mut entry : @boxes.SampleEntry?
+  width : UInt32
+  height : UInt32
+  timescale : @bytes.NonZeroU32
+  mut payload : Bytes
+  mut count : UInt32
+  mut error : String?
 }
 
 ///|

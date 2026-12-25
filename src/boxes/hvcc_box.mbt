@@ -1,6 +1,7 @@
 ///|
 /// [`HvccBox`] 内の NAL ユニット配列を保持する構造体。
 /// 上流 `HvccNalUintArray` に対応する。
+#derive(Eq, Hash, Debug)
 pub struct HvccNalUintArray {
   /// この配列が該当種別の NAL ユニットを網羅しているかを示すフラグ（1 ビット）
   array_completeness : @bytes.Uint
@@ -8,7 +9,7 @@ pub struct HvccNalUintArray {
   nal_unit_type : @bytes.Uint
   /// NAL ユニット本体のバイト列
   nalus : Array[Bytes]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend HvccNalUintArray with Eq::{equal, not_equal}
@@ -34,6 +35,7 @@ pub fn HvccNalUintArray::new(
 /// 上流 `HvccBox` に対応する。
 ///
 /// H.265 のデコーダー設定（HEVCDecoderConfigurationRecord）を保持する。
+#derive(Eq, Hash, Debug)
 pub struct HvccBox {
   /// `general_profile_space`（2 ビット）
   general_profile_space : @bytes.Uint
@@ -72,7 +74,7 @@ pub struct HvccBox {
   length_size_minus_one : @bytes.Uint
   /// NAL ユニット種別ごとの配列（VPS / SPS / PPS など）
   nalu_arrays : Array[HvccNalUintArray]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend HvccBox with Eq::{equal, not_equal}

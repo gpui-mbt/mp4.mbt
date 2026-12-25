@@ -1,12 +1,16 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "gpui-mbt/mp4/difflab"
 
+import {
+  "moonbitlang/core/json",
+}
+
 // Values
-pub fn diff_reports(Json, Json, Json) -> Json
+pub fn diff_reports(@json.Json, @json.Json, @json.Json) -> @json.Json
 
 pub fn diff_reports_json(String, String, String) -> String raise
 
-pub fn unverified_report(Json, String) -> Json
+pub fn unverified_report(@json.Json, String) -> @json.Json
 
 // Errors
 

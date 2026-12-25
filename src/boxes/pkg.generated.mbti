@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "gpui-mbt/mp4/boxes"
 
 import {
@@ -8,86 +8,88 @@ import {
 }
 
 // Values
-pub const DEFAULT_MAX_BOX_TREE_NODES : Int = 65536
+pub const DEFAULT_MAX_BOX_TREE_NODES : Int32 = 65536
 
-pub const TFHD_FLAG_BASE_DATA_OFFSET_PRESENT : UInt = 0x000001
+pub const TFHD_FLAG_BASE_DATA_OFFSET_PRESENT : UInt32 = 0x000001
 
-pub const TFHD_FLAG_DEFAULT_BASE_IS_MOOF : UInt = 0x020000
+pub const TFHD_FLAG_DEFAULT_BASE_IS_MOOF : UInt32 = 0x020000
 
-pub const TFHD_FLAG_DEFAULT_SAMPLE_DURATION_PRESENT : UInt = 0x000008
+pub const TFHD_FLAG_DEFAULT_SAMPLE_DURATION_PRESENT : UInt32 = 0x000008
 
-pub const TFHD_FLAG_DEFAULT_SAMPLE_FLAGS_PRESENT : UInt = 0x000020
+pub const TFHD_FLAG_DEFAULT_SAMPLE_FLAGS_PRESENT : UInt32 = 0x000020
 
-pub const TFHD_FLAG_DEFAULT_SAMPLE_SIZE_PRESENT : UInt = 0x000010
+pub const TFHD_FLAG_DEFAULT_SAMPLE_SIZE_PRESENT : UInt32 = 0x000010
 
-pub const TFHD_FLAG_DURATION_IS_EMPTY : UInt = 0x010000
+pub const TFHD_FLAG_DURATION_IS_EMPTY : UInt32 = 0x010000
 
-pub const TFHD_FLAG_SAMPLE_DESCRIPTION_INDEX_PRESENT : UInt = 0x000002
+pub const TFHD_FLAG_SAMPLE_DESCRIPTION_INDEX_PRESENT : UInt32 = 0x000002
 
-pub const TRUN_FLAG_DATA_OFFSET_PRESENT : UInt = 0x000001
+pub const TRUN_FLAG_DATA_OFFSET_PRESENT : UInt32 = 0x000001
 
-pub const TRUN_FLAG_FIRST_SAMPLE_FLAGS_PRESENT : UInt = 0x000004
+pub const TRUN_FLAG_FIRST_SAMPLE_FLAGS_PRESENT : UInt32 = 0x000004
 
-pub const TRUN_FLAG_SAMPLE_COMPOSITION_TIME_OFFSETS_PRESENT : UInt = 0x000800
+pub const TRUN_FLAG_SAMPLE_COMPOSITION_TIME_OFFSETS_PRESENT : UInt32 = 0x000800
 
-pub const TRUN_FLAG_SAMPLE_DURATION_PRESENT : UInt = 0x000100
+pub const TRUN_FLAG_SAMPLE_DURATION_PRESENT : UInt32 = 0x000100
 
-pub const TRUN_FLAG_SAMPLE_FLAGS_PRESENT : UInt = 0x000400
+pub const TRUN_FLAG_SAMPLE_FLAGS_PRESENT : UInt32 = 0x000400
 
-pub const TRUN_FLAG_SAMPLE_SIZE_PRESENT : UInt = 0x000200
+pub const TRUN_FLAG_SAMPLE_SIZE_PRESENT : UInt32 = 0x000200
 
-pub const TRUN_MAX_SAMPLES_WITHOUT_DATA : UInt = 16777216
+pub const TRUN_MAX_SAMPLES_WITHOUT_DATA : UInt32 = 16777216
 
 pub fn build_box_tree(@bytes.ReadCursor, options? : BoxTreeOptions) -> Array[BoxNode] raise @bytes.Mp4Error
 
-pub fn flatten_box_tree(Array[BoxNode]) -> Array[(Int, BoxNode)]
+pub fn flatten_box_tree(Array[BoxNode]) -> Array[(Int32, BoxNode)]
 
 pub fn is_plain_container_box_type(@bytes.BoxType) -> Bool
 
 // Errors
 pub(all) suberror SampleTableAccessorError {
-  InconsistentSampleCount(stts_sample_count~ : UInt, other_box_type~ : @bytes.BoxType, other_sample_count~ : UInt)
+  InconsistentSampleCount(stts_sample_count~ : UInt32, other_box_type~ : @bytes.BoxType, other_sample_count~ : UInt32)
   FirstChunkIndexIsNotOne(actual_chunk_index~ : @bytes.NonZeroU32)
   LastChunkIndexIsTooLarge(max_chunk_index~ : @bytes.NonZeroU32, last_chunk_index~ : @bytes.NonZeroU32)
-  MissingSampleEntry(stsc_entry_index~ : Int, sample_description_index~ : @bytes.NonZeroU32, sample_entry_count~ : UInt)
+  MissingSampleEntry(stsc_entry_index~ : Int32, sample_description_index~ : @bytes.NonZeroU32, sample_entry_count~ : UInt32)
   ChunkIndicesNotMonotonicallyIncreasing
-  ChunksExistButNoSamples(chunk_count~ : UInt)
-  SampleCountOverflow(box_type~ : @bytes.BoxType, accumulated_sample_count~ : UInt, entry_sample_count~ : UInt)
-  SampleDataOffsetOverflow(sample_index~ : @bytes.NonZeroU32, accumulated_offset~ : UInt64, sample_data_size~ : UInt)
+  ChunksExistButNoSamples(chunk_count~ : UInt32)
+  SampleCountOverflow(box_type~ : @bytes.BoxType, accumulated_sample_count~ : UInt32, entry_sample_count~ : UInt32)
+  SampleDataOffsetOverflow(sample_index~ : @bytes.NonZeroU32, accumulated_offset~ : UInt64, sample_data_size~ : UInt32)
 }
 pub fn SampleTableAccessorError::to_string(Self) -> String
 
 // Types and methods
+#derive(Eq, Hash, @debug.Debug)
 pub struct AudioSampleEntryFields {
   data_reference_index : @bytes.NonZeroU16
-  channelcount : UInt
-  samplesize : UInt
+  channelcount : UInt32
+  samplesize : UInt32
   samplerate : @bytes.FixedPointNumber
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn AudioSampleEntryFields::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn AudioSampleEntryFields::default_data_reference_index() -> @bytes.NonZeroU16
-pub fn AudioSampleEntryFields::default_samplesize() -> UInt
+pub fn AudioSampleEntryFields::default_samplesize() -> UInt32
 pub fn AudioSampleEntryFields::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn AudioSampleEntryFields::equal(Self, Self) -> Bool
-pub fn AudioSampleEntryFields::hash(Self) -> Int
+pub fn AudioSampleEntryFields::hash(Self) -> Int32
 pub fn AudioSampleEntryFields::hash_combine(Self, Hasher) -> Unit
-pub fn AudioSampleEntryFields::new(@bytes.NonZeroU16, UInt, UInt, @bytes.FixedPointNumber) -> Self
+pub fn AudioSampleEntryFields::new(@bytes.NonZeroU16, UInt32, UInt32, @bytes.FixedPointNumber) -> Self
 pub fn AudioSampleEntryFields::not_equal(Self, Self) -> Bool
 pub fn AudioSampleEntryFields::to_repr(Self) -> @debug.Repr
 pub impl @bytes.Decode for AudioSampleEntryFields
 pub impl @bytes.Encode for AudioSampleEntryFields
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct Av01Box {
   visual : VisualSampleEntryFields
   av1c_box : Av1cBox
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn Av01Box::box_type(Self) -> @bytes.BoxType
 pub fn Av01Box::children(Self) -> Array[&@box.BaseBox]
 pub fn Av01Box::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn Av01Box::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn Av01Box::equal(Self, Self) -> Bool
-pub fn Av01Box::hash(Self) -> Int
+pub fn Av01Box::hash(Self) -> Int32
 pub fn Av01Box::hash_combine(Self, Hasher) -> Unit
 pub fn Av01Box::is_unknown_box(Self) -> Bool
 pub fn Av01Box::new(VisualSampleEntryFields, Av1cBox, Array[UnknownBox]) -> Self
@@ -97,6 +99,7 @@ pub impl @box.BaseBox for Av01Box
 pub impl @bytes.Decode for Av01Box
 pub impl @bytes.Encode for Av01Box
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct Av1cBox {
   seq_profile : @bytes.Uint
   seq_level_idx_0 : @bytes.Uint
@@ -109,13 +112,13 @@ pub struct Av1cBox {
   chroma_sample_position : @bytes.Uint
   initial_presentation_delay_minus_one : @bytes.Uint?
   config_obus : Bytes
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn Av1cBox::box_type(Self) -> @bytes.BoxType
 pub fn Av1cBox::children(Self) -> Array[&@box.BaseBox]
 pub fn Av1cBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn Av1cBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn Av1cBox::equal(Self, Self) -> Bool
-pub fn Av1cBox::hash(Self) -> Int
+pub fn Av1cBox::hash(Self) -> Int32
 pub fn Av1cBox::hash_combine(Self, Hasher) -> Unit
 pub fn Av1cBox::is_unknown_box(Self) -> Bool
 pub fn Av1cBox::new(@bytes.Uint, @bytes.Uint, @bytes.Uint, @bytes.Uint, @bytes.Uint, @bytes.Uint, @bytes.Uint, @bytes.Uint, @bytes.Uint, @bytes.Uint?, Bytes) -> Self
@@ -125,17 +128,18 @@ pub impl @box.BaseBox for Av1cBox
 pub impl @bytes.Decode for Av1cBox
 pub impl @bytes.Encode for Av1cBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct Avc1Box {
   visual : VisualSampleEntryFields
   avcc_box : AvccBox
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn Avc1Box::box_type(Self) -> @bytes.BoxType
 pub fn Avc1Box::children(Self) -> Array[&@box.BaseBox]
 pub fn Avc1Box::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn Avc1Box::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn Avc1Box::equal(Self, Self) -> Bool
-pub fn Avc1Box::hash(Self) -> Int
+pub fn Avc1Box::hash(Self) -> Int32
 pub fn Avc1Box::hash_combine(Self, Hasher) -> Unit
 pub fn Avc1Box::is_unknown_box(Self) -> Bool
 pub fn Avc1Box::new(VisualSampleEntryFields, AvccBox, Array[UnknownBox]) -> Self
@@ -145,10 +149,11 @@ pub impl @box.BaseBox for Avc1Box
 pub impl @bytes.Decode for Avc1Box
 pub impl @bytes.Encode for Avc1Box
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct AvccBox {
-  avc_profile_indication : UInt
-  profile_compatibility : UInt
-  avc_level_indication : UInt
+  avc_profile_indication : UInt32
+  profile_compatibility : UInt32
+  avc_level_indication : UInt32
   length_size_minus_one : @bytes.Uint
   sps_list : Array[Bytes]
   pps_list : Array[Bytes]
@@ -156,36 +161,37 @@ pub struct AvccBox {
   bit_depth_luma_minus8 : @bytes.Uint?
   bit_depth_chroma_minus8 : @bytes.Uint?
   sps_ext_list : Array[Bytes]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn AvccBox::box_type(Self) -> @bytes.BoxType
 pub fn AvccBox::children(Self) -> Array[&@box.BaseBox]
 pub fn AvccBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn AvccBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn AvccBox::equal(Self, Self) -> Bool
-pub fn AvccBox::hash(Self) -> Int
+pub fn AvccBox::hash(Self) -> Int32
 pub fn AvccBox::hash_combine(Self, Hasher) -> Unit
 pub fn AvccBox::is_unknown_box(Self) -> Bool
-pub fn AvccBox::new(UInt, UInt, UInt, @bytes.Uint, Array[Bytes], Array[Bytes], @bytes.Uint?, @bytes.Uint?, @bytes.Uint?, Array[Bytes]) -> Self
+pub fn AvccBox::new(UInt32, UInt32, UInt32, @bytes.Uint, Array[Bytes], Array[Bytes], @bytes.Uint?, @bytes.Uint?, @bytes.Uint?, Array[Bytes]) -> Self
 pub fn AvccBox::not_equal(Self, Self) -> Bool
 pub fn AvccBox::to_repr(Self) -> @debug.Repr
 pub impl @box.BaseBox for AvccBox
 pub impl @bytes.Decode for AvccBox
 pub impl @bytes.Encode for AvccBox
 
+#derive(@debug.Debug)
 pub struct BoxNode {
   box_type : @bytes.BoxType
   start : UInt64
-  header_bytes : Int
+  header_bytes : Int32
   declared_size : UInt64
   total_size : UInt64
   children : Array[BoxNode]
-} derive(@debug.Debug)
+}
 pub fn BoxNode::box_type(Self) -> @bytes.BoxType
 pub fn BoxNode::children(Self) -> Array[Self]
 pub fn BoxNode::declared_size(Self) -> UInt64
-pub fn BoxNode::dump_line(Self, Int) -> String
+pub fn BoxNode::dump_line(Self, Int32) -> String
 pub fn BoxNode::end(Self) -> UInt64
-pub fn BoxNode::header_bytes(Self) -> Int
+pub fn BoxNode::header_bytes(Self) -> Int32
 pub fn BoxNode::is_variable_size(Self) -> Bool
 pub fn BoxNode::payload_size(Self) -> UInt64
 pub fn BoxNode::payload_start(Self) -> UInt64
@@ -193,50 +199,50 @@ pub fn BoxNode::start(Self) -> UInt64
 pub fn BoxNode::to_repr(Self) -> @debug.Repr
 pub fn BoxNode::total_size(Self) -> UInt64
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct BoxRecord {
   top : Int16
   left : Int16
   bottom : Int16
   right : Int16
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn BoxRecord::equal(Self, Self) -> Bool
-pub fn BoxRecord::hash(Self) -> Int
+pub fn BoxRecord::hash(Self) -> Int32
 pub fn BoxRecord::hash_combine(Self, Hasher) -> Unit
 pub fn BoxRecord::new(Int16, Int16, Int16, Int16) -> Self
 pub fn BoxRecord::not_equal(Self, Self) -> Bool
 pub fn BoxRecord::to_repr(Self) -> @debug.Repr
 
 pub struct BoxTreeOptions {
-  max_depth : Int
-  max_nodes : Int
+  max_depth : Int32
+  max_nodes : Int32
   is_container : (@bytes.BoxType) -> Bool
 }
 pub fn BoxTreeOptions::new() -> Self
 pub fn BoxTreeOptions::with_container_predicate(Self, (@bytes.BoxType) -> Bool) -> Self
-pub fn BoxTreeOptions::with_max_depth(Self, Int) -> Self
-pub fn BoxTreeOptions::with_max_nodes(Self, Int) -> Self
+pub fn BoxTreeOptions::with_max_depth(Self, Int32) -> Self
+pub fn BoxTreeOptions::with_max_nodes(Self, Int32) -> Self
 
-pub struct ChunkAccessor {
-  // private fields
-}
+type ChunkAccessor
 pub fn ChunkAccessor::index(Self) -> @bytes.NonZeroU32
 pub fn ChunkAccessor::offset(Self) -> UInt64
-pub fn ChunkAccessor::sample_count(Self) -> UInt
+pub fn ChunkAccessor::sample_count(Self) -> UInt32
 pub fn ChunkAccessor::sample_entry(Self) -> SampleEntry
-pub fn ChunkAccessor::sample_entry_index(Self) -> Int
+pub fn ChunkAccessor::sample_entry_index(Self) -> Int32
 pub fn ChunkAccessor::samples(Self) -> Iter[SampleAccessor]
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct Co64Box {
   chunk_offsets : Array[UInt64]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn Co64Box::box_type(Self) -> @bytes.BoxType
 pub fn Co64Box::children(Self) -> Array[&@box.BaseBox]
 pub fn Co64Box::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn Co64Box::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn Co64Box::equal(Self, Self) -> Bool
 pub fn Co64Box::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn Co64Box::full_box_version(Self) -> UInt
-pub fn Co64Box::hash(Self) -> Int
+pub fn Co64Box::full_box_version(Self) -> UInt32
+pub fn Co64Box::hash(Self) -> Int32
 pub fn Co64Box::hash_combine(Self, Hasher) -> Unit
 pub fn Co64Box::is_unknown_box(Self) -> Bool
 pub fn Co64Box::new(Array[UInt64]) -> Self
@@ -247,25 +253,26 @@ pub impl @box.FullBox for Co64Box
 pub impl @bytes.Decode for Co64Box
 pub impl @bytes.Encode for Co64Box
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct CslgBox {
-  version : UInt
+  version : UInt32
   composition_to_dts_shift : Int64
   least_decode_to_display_delta : Int64
   greatest_decode_to_display_delta : Int64
   composition_start_time : Int64
   composition_end_time : Int64
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn CslgBox::box_type(Self) -> @bytes.BoxType
 pub fn CslgBox::children(Self) -> Array[&@box.BaseBox]
 pub fn CslgBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn CslgBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn CslgBox::equal(Self, Self) -> Bool
 pub fn CslgBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn CslgBox::full_box_version(Self) -> UInt
-pub fn CslgBox::hash(Self) -> Int
+pub fn CslgBox::full_box_version(Self) -> UInt32
+pub fn CslgBox::hash(Self) -> Int32
 pub fn CslgBox::hash_combine(Self, Hasher) -> Unit
 pub fn CslgBox::is_unknown_box(Self) -> Bool
-pub fn CslgBox::new(UInt, Int64, Int64, Int64, Int64, Int64) -> Self
+pub fn CslgBox::new(UInt32, Int64, Int64, Int64, Int64, Int64) -> Self
 pub fn CslgBox::not_equal(Self, Self) -> Bool
 pub fn CslgBox::to_repr(Self) -> @debug.Repr
 pub impl @box.BaseBox for CslgBox
@@ -273,21 +280,22 @@ pub impl @box.FullBox for CslgBox
 pub impl @bytes.Decode for CslgBox
 pub impl @bytes.Encode for CslgBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct CttsBox {
-  version : UInt
+  version : UInt32
   entries : Array[CttsEntry]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn CttsBox::box_type(Self) -> @bytes.BoxType
 pub fn CttsBox::children(Self) -> Array[&@box.BaseBox]
 pub fn CttsBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn CttsBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn CttsBox::equal(Self, Self) -> Bool
 pub fn CttsBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn CttsBox::full_box_version(Self) -> UInt
-pub fn CttsBox::hash(Self) -> Int
+pub fn CttsBox::full_box_version(Self) -> UInt32
+pub fn CttsBox::hash(Self) -> Int32
 pub fn CttsBox::hash_combine(Self, Hasher) -> Unit
 pub fn CttsBox::is_unknown_box(Self) -> Bool
-pub fn CttsBox::new(UInt, Array[CttsEntry]) -> Self
+pub fn CttsBox::new(UInt32, Array[CttsEntry]) -> Self
 pub fn CttsBox::not_equal(Self, Self) -> Bool
 pub fn CttsBox::to_repr(Self) -> @debug.Repr
 pub impl @box.BaseBox for CttsBox
@@ -295,47 +303,50 @@ pub impl @box.FullBox for CttsBox
 pub impl @bytes.Decode for CttsBox
 pub impl @bytes.Encode for CttsBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct CttsEntry {
-  sample_count : UInt
+  sample_count : UInt32
   sample_offset : Int64
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn CttsEntry::equal(Self, Self) -> Bool
-pub fn CttsEntry::hash(Self) -> Int
+pub fn CttsEntry::hash(Self) -> Int32
 pub fn CttsEntry::hash_combine(Self, Hasher) -> Unit
-pub fn CttsEntry::new(UInt, Int64) -> Self
+pub fn CttsEntry::new(UInt32, Int64) -> Self
 pub fn CttsEntry::not_equal(Self, Self) -> Bool
 pub fn CttsEntry::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct DecoderConfigDescriptor {
-  object_type_indication : UInt
+  object_type_indication : UInt32
   stream_type : @bytes.Uint
   up_stream : @bytes.Uint
   buffer_size_db : @bytes.Uint
-  max_bitrate : UInt
-  avg_bitrate : UInt
+  max_bitrate : UInt32
+  avg_bitrate : UInt32
   dec_specific_info : DecoderSpecificInfo?
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn DecoderConfigDescriptor::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn DecoderConfigDescriptor::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn DecoderConfigDescriptor::equal(Self, Self) -> Bool
-pub fn DecoderConfigDescriptor::hash(Self) -> Int
+pub fn DecoderConfigDescriptor::hash(Self) -> Int32
 pub fn DecoderConfigDescriptor::hash_combine(Self, Hasher) -> Unit
-pub fn DecoderConfigDescriptor::new(UInt, @bytes.Uint, @bytes.Uint, @bytes.Uint, UInt, UInt, DecoderSpecificInfo?) -> Self
+pub fn DecoderConfigDescriptor::new(UInt32, @bytes.Uint, @bytes.Uint, @bytes.Uint, UInt32, UInt32, DecoderSpecificInfo?) -> Self
 pub fn DecoderConfigDescriptor::not_equal(Self, Self) -> Bool
-pub fn DecoderConfigDescriptor::object_type_indication_audio_iso_iec_14496_3() -> UInt
+pub fn DecoderConfigDescriptor::object_type_indication_audio_iso_iec_14496_3() -> UInt32
 pub fn DecoderConfigDescriptor::stream_type_audio() -> @bytes.Uint
 pub fn DecoderConfigDescriptor::to_repr(Self) -> @debug.Repr
 pub fn DecoderConfigDescriptor::up_stream_false() -> @bytes.Uint
 pub impl @bytes.Decode for DecoderConfigDescriptor
 pub impl @bytes.Encode for DecoderConfigDescriptor
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct DecoderSpecificInfo {
   payload : Bytes
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn DecoderSpecificInfo::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn DecoderSpecificInfo::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn DecoderSpecificInfo::equal(Self, Self) -> Bool
-pub fn DecoderSpecificInfo::hash(Self) -> Int
+pub fn DecoderSpecificInfo::hash(Self) -> Int32
 pub fn DecoderSpecificInfo::hash_combine(Self, Hasher) -> Unit
 pub fn DecoderSpecificInfo::new(Bytes) -> Self
 pub fn DecoderSpecificInfo::not_equal(Self, Self) -> Bool
@@ -343,17 +354,18 @@ pub fn DecoderSpecificInfo::to_repr(Self) -> @debug.Repr
 pub impl @bytes.Decode for DecoderSpecificInfo
 pub impl @bytes.Encode for DecoderSpecificInfo
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct DflaBox {
   metadata_blocks : Array[FlacMetadataBlock]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn DflaBox::box_type(Self) -> @bytes.BoxType
 pub fn DflaBox::children(Self) -> Array[&@box.BaseBox]
 pub fn DflaBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn DflaBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn DflaBox::equal(Self, Self) -> Bool
 pub fn DflaBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn DflaBox::full_box_version(Self) -> UInt
-pub fn DflaBox::hash(Self) -> Int
+pub fn DflaBox::full_box_version(Self) -> UInt32
+pub fn DflaBox::hash(Self) -> Int32
 pub fn DflaBox::hash_combine(Self, Hasher) -> Unit
 pub fn DflaBox::is_unknown_box(Self) -> Bool
 pub fn DflaBox::new(Array[FlacMetadataBlock]) -> Self
@@ -364,16 +376,17 @@ pub impl @box.FullBox for DflaBox
 pub impl @bytes.Decode for DflaBox
 pub impl @bytes.Encode for DflaBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct DinfBox {
   dref_box : DrefBox
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn DinfBox::box_type(Self) -> @bytes.BoxType
 pub fn DinfBox::children(Self) -> Array[&@box.BaseBox]
 pub fn DinfBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn DinfBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn DinfBox::equal(Self, Self) -> Bool
-pub fn DinfBox::hash(Self) -> Int
+pub fn DinfBox::hash(Self) -> Int32
 pub fn DinfBox::hash_combine(Self, Hasher) -> Unit
 pub fn DinfBox::is_unknown_box(Self) -> Bool
 pub fn DinfBox::local_file() -> Self
@@ -384,39 +397,41 @@ pub impl @box.BaseBox for DinfBox
 pub impl @bytes.Decode for DinfBox
 pub impl @bytes.Encode for DinfBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct DopsBox {
-  output_channel_count : UInt
-  pre_skip : UInt
-  input_sample_rate : UInt
+  output_channel_count : UInt32
+  pre_skip : UInt32
+  input_sample_rate : UInt32
   output_gain : Int16
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn DopsBox::box_type(Self) -> @bytes.BoxType
 pub fn DopsBox::children(Self) -> Array[&@box.BaseBox]
 pub fn DopsBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn DopsBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn DopsBox::equal(Self, Self) -> Bool
-pub fn DopsBox::hash(Self) -> Int
+pub fn DopsBox::hash(Self) -> Int32
 pub fn DopsBox::hash_combine(Self, Hasher) -> Unit
 pub fn DopsBox::is_unknown_box(Self) -> Bool
-pub fn DopsBox::new(UInt, UInt, UInt, Int16) -> Self
+pub fn DopsBox::new(UInt32, UInt32, UInt32, Int16) -> Self
 pub fn DopsBox::not_equal(Self, Self) -> Bool
 pub fn DopsBox::to_repr(Self) -> @debug.Repr
 pub impl @box.BaseBox for DopsBox
 pub impl @bytes.Decode for DopsBox
 pub impl @bytes.Encode for DopsBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct DrefBox {
   url_box : UrlBox?
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn DrefBox::box_type(Self) -> @bytes.BoxType
 pub fn DrefBox::children(Self) -> Array[&@box.BaseBox]
 pub fn DrefBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn DrefBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn DrefBox::equal(Self, Self) -> Bool
 pub fn DrefBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn DrefBox::full_box_version(Self) -> UInt
-pub fn DrefBox::hash(Self) -> Int
+pub fn DrefBox::full_box_version(Self) -> UInt32
+pub fn DrefBox::hash(Self) -> Int32
 pub fn DrefBox::hash_combine(Self, Hasher) -> Unit
 pub fn DrefBox::is_unknown_box(Self) -> Bool
 pub fn DrefBox::local_file() -> Self
@@ -428,16 +443,17 @@ pub impl @box.FullBox for DrefBox
 pub impl @bytes.Decode for DrefBox
 pub impl @bytes.Encode for DrefBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct EdtsBox {
   elst_box : ElstBox?
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn EdtsBox::box_type(Self) -> @bytes.BoxType
 pub fn EdtsBox::children(Self) -> Array[&@box.BaseBox]
 pub fn EdtsBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn EdtsBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn EdtsBox::equal(Self, Self) -> Bool
-pub fn EdtsBox::hash(Self) -> Int
+pub fn EdtsBox::hash(Self) -> Int32
 pub fn EdtsBox::hash_combine(Self, Hasher) -> Unit
 pub fn EdtsBox::is_unknown_box(Self) -> Bool
 pub fn EdtsBox::new(ElstBox?, Array[UnknownBox]) -> Self
@@ -447,17 +463,18 @@ pub impl @box.BaseBox for EdtsBox
 pub impl @bytes.Decode for EdtsBox
 pub impl @bytes.Encode for EdtsBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct ElstBox {
   entries : Array[ElstEntry]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn ElstBox::box_type(Self) -> @bytes.BoxType
 pub fn ElstBox::children(Self) -> Array[&@box.BaseBox]
 pub fn ElstBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn ElstBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn ElstBox::equal(Self, Self) -> Bool
 pub fn ElstBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn ElstBox::full_box_version(Self) -> UInt
-pub fn ElstBox::hash(Self) -> Int
+pub fn ElstBox::full_box_version(Self) -> UInt32
+pub fn ElstBox::hash(Self) -> Int32
 pub fn ElstBox::hash_combine(Self, Hasher) -> Unit
 pub fn ElstBox::is_unknown_box(Self) -> Bool
 pub fn ElstBox::new(Array[ElstEntry]) -> Self
@@ -468,51 +485,54 @@ pub impl @box.FullBox for ElstBox
 pub impl @bytes.Decode for ElstBox
 pub impl @bytes.Encode for ElstBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct ElstEntry {
   edit_duration : UInt64
   media_time : Int64
   media_rate : @bytes.FixedPointNumber
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn ElstEntry::equal(Self, Self) -> Bool
-pub fn ElstEntry::hash(Self) -> Int
+pub fn ElstEntry::hash(Self) -> Int32
 pub fn ElstEntry::hash_combine(Self, Hasher) -> Unit
 pub fn ElstEntry::new(UInt64, Int64, @bytes.FixedPointNumber) -> Self
 pub fn ElstEntry::not_equal(Self, Self) -> Bool
 pub fn ElstEntry::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct EsDescriptor {
-  es_id : UInt
+  es_id : UInt32
   stream_priority : @bytes.Uint
-  depends_on_es_id : UInt?
+  depends_on_es_id : UInt32?
   url_string : String?
-  ocr_es_id : UInt?
+  ocr_es_id : UInt32?
   dec_config_descr : DecoderConfigDescriptor
   sl_config_descr : SlConfigDescriptor
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn EsDescriptor::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn EsDescriptor::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn EsDescriptor::equal(Self, Self) -> Bool
-pub fn EsDescriptor::hash(Self) -> Int
+pub fn EsDescriptor::hash(Self) -> Int32
 pub fn EsDescriptor::hash_combine(Self, Hasher) -> Unit
 pub fn EsDescriptor::lowest_stream_priority() -> @bytes.Uint
-pub fn EsDescriptor::min_es_id() -> UInt
-pub fn EsDescriptor::new(UInt, @bytes.Uint, UInt?, String?, UInt?, DecoderConfigDescriptor, SlConfigDescriptor) -> Self
+pub fn EsDescriptor::min_es_id() -> UInt32
+pub fn EsDescriptor::new(UInt32, @bytes.Uint, UInt32?, String?, UInt32?, DecoderConfigDescriptor, SlConfigDescriptor) -> Self
 pub fn EsDescriptor::not_equal(Self, Self) -> Bool
 pub fn EsDescriptor::to_repr(Self) -> @debug.Repr
 pub impl @bytes.Decode for EsDescriptor
 pub impl @bytes.Encode for EsDescriptor
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct EsdsBox {
   es : EsDescriptor
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn EsdsBox::box_type(Self) -> @bytes.BoxType
 pub fn EsdsBox::children(Self) -> Array[&@box.BaseBox]
 pub fn EsdsBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn EsdsBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn EsdsBox::equal(Self, Self) -> Bool
 pub fn EsdsBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn EsdsBox::full_box_version(Self) -> UInt
-pub fn EsdsBox::hash(Self) -> Int
+pub fn EsdsBox::full_box_version(Self) -> UInt32
+pub fn EsdsBox::hash(Self) -> Int32
 pub fn EsdsBox::hash_combine(Self, Hasher) -> Unit
 pub fn EsdsBox::is_unknown_box(Self) -> Bool
 pub fn EsdsBox::new(EsDescriptor) -> Self
@@ -523,17 +543,18 @@ pub impl @box.FullBox for EsdsBox
 pub impl @bytes.Decode for EsdsBox
 pub impl @bytes.Encode for EsdsBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct FlacBox {
   audio : AudioSampleEntryFields
   dfla_box : DflaBox
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn FlacBox::box_type(Self) -> @bytes.BoxType
 pub fn FlacBox::children(Self) -> Array[&@box.BaseBox]
 pub fn FlacBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn FlacBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn FlacBox::equal(Self, Self) -> Bool
-pub fn FlacBox::hash(Self) -> Int
+pub fn FlacBox::hash(Self) -> Int32
 pub fn FlacBox::hash_combine(Self, Hasher) -> Unit
 pub fn FlacBox::is_unknown_box(Self) -> Bool
 pub fn FlacBox::new(AudioSampleEntryFields, DflaBox, Array[UnknownBox]) -> Self
@@ -543,11 +564,12 @@ pub impl @box.BaseBox for FlacBox
 pub impl @bytes.Decode for FlacBox
 pub impl @bytes.Encode for FlacBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct FlacMetadataBlock {
   last_metadata_block_flag : @bytes.Uint
   block_type : @bytes.Uint
   block_data : Bytes
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn FlacMetadataBlock::block_type_application() -> @bytes.Uint
 pub fn FlacMetadataBlock::block_type_cuesheet() -> @bytes.Uint
 pub fn FlacMetadataBlock::block_type_padding() -> @bytes.Uint
@@ -558,7 +580,7 @@ pub fn FlacMetadataBlock::block_type_vorbis_comment() -> @bytes.Uint
 pub fn FlacMetadataBlock::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn FlacMetadataBlock::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn FlacMetadataBlock::equal(Self, Self) -> Bool
-pub fn FlacMetadataBlock::hash(Self) -> Int
+pub fn FlacMetadataBlock::hash(Self) -> Int32
 pub fn FlacMetadataBlock::hash_combine(Self, Hasher) -> Unit
 pub fn FlacMetadataBlock::new(@bytes.Uint, @bytes.Uint, Bytes) -> Self
 pub fn FlacMetadataBlock::not_equal(Self, Self) -> Bool
@@ -566,20 +588,22 @@ pub fn FlacMetadataBlock::to_repr(Self) -> @debug.Repr
 pub impl @bytes.Decode for FlacMetadataBlock
 pub impl @bytes.Encode for FlacMetadataBlock
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct FontRecord {
-  font_id : UInt
+  font_id : UInt32
   font_name : Bytes
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn FontRecord::equal(Self, Self) -> Bool
-pub fn FontRecord::hash(Self) -> Int
+pub fn FontRecord::hash(Self) -> Int32
 pub fn FontRecord::hash_combine(Self, Hasher) -> Unit
-pub fn FontRecord::new(UInt, Bytes) -> Self
+pub fn FontRecord::new(UInt32, Bytes) -> Self
 pub fn FontRecord::not_equal(Self, Self) -> Bool
 pub fn FontRecord::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct FreeBox {
   payload : Bytes
-} derive(Eq, @debug.Debug)
+}
 pub fn FreeBox::box_type(Self) -> @bytes.BoxType
 pub fn FreeBox::children(Self) -> Array[&@box.BaseBox]
 pub fn FreeBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
@@ -593,15 +617,16 @@ pub impl @box.BaseBox for FreeBox
 pub impl @bytes.Decode for FreeBox
 pub impl @bytes.Encode for FreeBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct FtabBox {
   entries : Array[FontRecord]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn FtabBox::box_type(Self) -> @bytes.BoxType
 pub fn FtabBox::children(Self) -> Array[&@box.BaseBox]
 pub fn FtabBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn FtabBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn FtabBox::equal(Self, Self) -> Bool
-pub fn FtabBox::hash(Self) -> Int
+pub fn FtabBox::hash(Self) -> Int32
 pub fn FtabBox::hash_combine(Self, Hasher) -> Unit
 pub fn FtabBox::is_unknown_box(Self) -> Bool
 pub fn FtabBox::new(Array[FontRecord]) -> Self
@@ -611,38 +636,40 @@ pub impl @box.BaseBox for FtabBox
 pub impl @bytes.Decode for FtabBox
 pub impl @bytes.Encode for FtabBox
 
+#derive(@debug.Debug)
 pub struct FtypBox {
   major_brand : @bytes.FourCC
-  minor_version : UInt
+  minor_version : UInt32
   compatible_brands : Array[@bytes.FourCC]
-} derive(@debug.Debug)
+}
 pub fn FtypBox::box_type(Self) -> @bytes.BoxType
 pub fn FtypBox::children(Self) -> Array[&@box.BaseBox]
 pub fn FtypBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn FtypBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn FtypBox::is_unknown_box(Self) -> Bool
-pub fn FtypBox::new(@bytes.FourCC, UInt, Array[@bytes.FourCC]) -> Self
+pub fn FtypBox::new(@bytes.FourCC, UInt32, Array[@bytes.FourCC]) -> Self
 pub fn FtypBox::to_repr(Self) -> @debug.Repr
 pub impl @box.BaseBox for FtypBox
 pub impl @bytes.Decode for FtypBox
 pub impl @bytes.Encode for FtypBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct HdlrBox {
   handler_type : @bytes.FourCC
   name : Bytes
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn HdlrBox::box_type(Self) -> @bytes.BoxType
 pub fn HdlrBox::children(Self) -> Array[&@box.BaseBox]
 pub fn HdlrBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn HdlrBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn HdlrBox::equal(Self, Self) -> Bool
 pub fn HdlrBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn HdlrBox::full_box_version(Self) -> UInt
+pub fn HdlrBox::full_box_version(Self) -> UInt32
 pub fn HdlrBox::handler_type_soun() -> @bytes.FourCC
 pub fn HdlrBox::handler_type_subt() -> @bytes.FourCC
 pub fn HdlrBox::handler_type_text() -> @bytes.FourCC
 pub fn HdlrBox::handler_type_vide() -> @bytes.FourCC
-pub fn HdlrBox::hash(Self) -> Int
+pub fn HdlrBox::hash(Self) -> Int32
 pub fn HdlrBox::hash_combine(Self, Hasher) -> Unit
 pub fn HdlrBox::is_unknown_box(Self) -> Bool
 pub fn HdlrBox::new(@bytes.FourCC, Bytes) -> Self
@@ -654,17 +681,18 @@ pub impl @box.FullBox for HdlrBox
 pub impl @bytes.Decode for HdlrBox
 pub impl @bytes.Encode for HdlrBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct Hev1Box {
   visual : VisualSampleEntryFields
   hvcc_box : HvccBox
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn Hev1Box::box_type(Self) -> @bytes.BoxType
 pub fn Hev1Box::children(Self) -> Array[&@box.BaseBox]
 pub fn Hev1Box::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn Hev1Box::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn Hev1Box::equal(Self, Self) -> Bool
-pub fn Hev1Box::hash(Self) -> Int
+pub fn Hev1Box::hash(Self) -> Int32
 pub fn Hev1Box::hash_combine(Self, Hasher) -> Unit
 pub fn Hev1Box::is_unknown_box(Self) -> Bool
 pub fn Hev1Box::new(VisualSampleEntryFields, HvccBox, Array[UnknownBox]) -> Self
@@ -674,17 +702,18 @@ pub impl @box.BaseBox for Hev1Box
 pub impl @bytes.Decode for Hev1Box
 pub impl @bytes.Encode for Hev1Box
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct Hvc1Box {
   visual : VisualSampleEntryFields
   hvcc_box : HvccBox
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn Hvc1Box::box_type(Self) -> @bytes.BoxType
 pub fn Hvc1Box::children(Self) -> Array[&@box.BaseBox]
 pub fn Hvc1Box::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn Hvc1Box::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn Hvc1Box::equal(Self, Self) -> Bool
-pub fn Hvc1Box::hash(Self) -> Int
+pub fn Hvc1Box::hash(Self) -> Int32
 pub fn Hvc1Box::hash_combine(Self, Hasher) -> Unit
 pub fn Hvc1Box::is_unknown_box(Self) -> Bool
 pub fn Hvc1Box::new(VisualSampleEntryFields, HvccBox, Array[UnknownBox]) -> Self
@@ -694,56 +723,59 @@ pub impl @box.BaseBox for Hvc1Box
 pub impl @bytes.Decode for Hvc1Box
 pub impl @bytes.Encode for Hvc1Box
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct HvccBox {
   general_profile_space : @bytes.Uint
   general_tier_flag : @bytes.Uint
   general_profile_idc : @bytes.Uint
-  general_profile_compatibility_flags : UInt
+  general_profile_compatibility_flags : UInt32
   general_constraint_indicator_flags : @bytes.Uint
-  general_level_idc : UInt
+  general_level_idc : UInt32
   min_spatial_segmentation_idc : @bytes.Uint
   parallelism_type : @bytes.Uint
   chroma_format_idc : @bytes.Uint
   bit_depth_luma_minus8 : @bytes.Uint
   bit_depth_chroma_minus8 : @bytes.Uint
-  avg_frame_rate : UInt
+  avg_frame_rate : UInt32
   constant_frame_rate : @bytes.Uint
   num_temporal_layers : @bytes.Uint
   temporal_id_nested : @bytes.Uint
   length_size_minus_one : @bytes.Uint
   nalu_arrays : Array[HvccNalUintArray]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn HvccBox::box_type(Self) -> @bytes.BoxType
 pub fn HvccBox::children(Self) -> Array[&@box.BaseBox]
 pub fn HvccBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn HvccBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn HvccBox::equal(Self, Self) -> Bool
-pub fn HvccBox::hash(Self) -> Int
+pub fn HvccBox::hash(Self) -> Int32
 pub fn HvccBox::hash_combine(Self, Hasher) -> Unit
 pub fn HvccBox::is_unknown_box(Self) -> Bool
-pub fn HvccBox::new(@bytes.Uint, @bytes.Uint, @bytes.Uint, UInt, @bytes.Uint, UInt, @bytes.Uint, @bytes.Uint, @bytes.Uint, @bytes.Uint, @bytes.Uint, UInt, @bytes.Uint, @bytes.Uint, @bytes.Uint, @bytes.Uint, Array[HvccNalUintArray]) -> Self
+pub fn HvccBox::new(@bytes.Uint, @bytes.Uint, @bytes.Uint, UInt32, @bytes.Uint, UInt32, @bytes.Uint, @bytes.Uint, @bytes.Uint, @bytes.Uint, @bytes.Uint, UInt32, @bytes.Uint, @bytes.Uint, @bytes.Uint, @bytes.Uint, Array[HvccNalUintArray]) -> Self
 pub fn HvccBox::not_equal(Self, Self) -> Bool
 pub fn HvccBox::to_repr(Self) -> @debug.Repr
 pub impl @box.BaseBox for HvccBox
 pub impl @bytes.Decode for HvccBox
 pub impl @bytes.Encode for HvccBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct HvccNalUintArray {
   array_completeness : @bytes.Uint
   nal_unit_type : @bytes.Uint
   nalus : Array[Bytes]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn HvccNalUintArray::equal(Self, Self) -> Bool
-pub fn HvccNalUintArray::hash(Self) -> Int
+pub fn HvccNalUintArray::hash(Self) -> Int32
 pub fn HvccNalUintArray::hash_combine(Self, Hasher) -> Unit
 pub fn HvccNalUintArray::new(@bytes.Uint, @bytes.Uint, Array[Bytes]) -> Self
 pub fn HvccNalUintArray::not_equal(Self, Self) -> Bool
 pub fn HvccNalUintArray::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct MdatBox {
   data_offset : UInt64
   data_size : UInt64
-} derive(Eq, @debug.Debug)
+}
 pub fn MdatBox::box_type(Self) -> @bytes.BoxType
 pub fn MdatBox::children(Self) -> Array[&@box.BaseBox]
 pub fn MdatBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
@@ -755,21 +787,22 @@ pub fn MdatBox::to_repr(Self) -> @debug.Repr
 pub impl @box.BaseBox for MdatBox
 pub impl @bytes.Decode for MdatBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct MdhdBox {
   creation_time : @bytes.Mp4FileTime
   modification_time : @bytes.Mp4FileTime
   timescale : @bytes.NonZeroU32
   duration : UInt64
   language : @bytes.LanguageCode
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn MdhdBox::box_type(Self) -> @bytes.BoxType
 pub fn MdhdBox::children(Self) -> Array[&@box.BaseBox]
 pub fn MdhdBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn MdhdBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn MdhdBox::equal(Self, Self) -> Bool
 pub fn MdhdBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn MdhdBox::full_box_version(Self) -> UInt
-pub fn MdhdBox::hash(Self) -> Int
+pub fn MdhdBox::full_box_version(Self) -> UInt32
+pub fn MdhdBox::hash(Self) -> Int32
 pub fn MdhdBox::hash_combine(Self, Hasher) -> Unit
 pub fn MdhdBox::is_unknown_box(Self) -> Bool
 pub fn MdhdBox::new(@bytes.Mp4FileTime, @bytes.Mp4FileTime, @bytes.NonZeroU32, UInt64, @bytes.LanguageCode) -> Self
@@ -780,18 +813,19 @@ pub impl @box.FullBox for MdhdBox
 pub impl @bytes.Decode for MdhdBox
 pub impl @bytes.Encode for MdhdBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct MdiaBox {
   mdhd_box : MdhdBox
   hdlr_box : HdlrBox
   minf_box : MinfBox
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn MdiaBox::box_type(Self) -> @bytes.BoxType
 pub fn MdiaBox::children(Self) -> Array[&@box.BaseBox]
 pub fn MdiaBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn MdiaBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn MdiaBox::equal(Self, Self) -> Bool
-pub fn MdiaBox::hash(Self) -> Int
+pub fn MdiaBox::hash(Self) -> Int32
 pub fn MdiaBox::hash_combine(Self, Hasher) -> Unit
 pub fn MdiaBox::is_unknown_box(Self) -> Bool
 pub fn MdiaBox::new(MdhdBox, HdlrBox, MinfBox, Array[UnknownBox]) -> Self
@@ -801,18 +835,19 @@ pub impl @box.BaseBox for MdiaBox
 pub impl @bytes.Decode for MdiaBox
 pub impl @bytes.Encode for MdiaBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub(all) enum MediaHeader {
   Smhd(SmhdBox)
   Vmhd(VmhdBox)
   Sthd(SthdBox)
   Nmhd(NmhdBox)
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn MediaHeader::box_type(Self) -> @bytes.BoxType
 pub fn MediaHeader::children(Self) -> Array[&@box.BaseBox]
 pub fn MediaHeader::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn MediaHeader::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn MediaHeader::equal(Self, Self) -> Bool
-pub fn MediaHeader::hash(Self) -> Int
+pub fn MediaHeader::hash(Self) -> Int32
 pub fn MediaHeader::hash_combine(Self, Hasher) -> Unit
 pub fn MediaHeader::is_unknown_box(Self) -> Bool
 pub fn MediaHeader::not_equal(Self, Self) -> Bool
@@ -821,17 +856,18 @@ pub impl @box.BaseBox for MediaHeader
 pub impl @bytes.Decode for MediaHeader
 pub impl @bytes.Encode for MediaHeader
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct MehdBox {
   fragment_duration : UInt64
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn MehdBox::box_type(Self) -> @bytes.BoxType
 pub fn MehdBox::children(Self) -> Array[&@box.BaseBox]
 pub fn MehdBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn MehdBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn MehdBox::equal(Self, Self) -> Bool
 pub fn MehdBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn MehdBox::full_box_version(Self) -> UInt
-pub fn MehdBox::hash(Self) -> Int
+pub fn MehdBox::full_box_version(Self) -> UInt32
+pub fn MehdBox::hash(Self) -> Int32
 pub fn MehdBox::hash_combine(Self, Hasher) -> Unit
 pub fn MehdBox::is_unknown_box(Self) -> Bool
 pub fn MehdBox::new(UInt64) -> Self
@@ -842,20 +878,21 @@ pub impl @box.FullBox for MehdBox
 pub impl @bytes.Decode for MehdBox
 pub impl @bytes.Encode for MehdBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct MfhdBox {
-  sequence_number : UInt
-} derive(Eq, Hash, @debug.Debug)
+  sequence_number : UInt32
+}
 pub fn MfhdBox::box_type(Self) -> @bytes.BoxType
 pub fn MfhdBox::children(Self) -> Array[&@box.BaseBox]
 pub fn MfhdBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn MfhdBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn MfhdBox::equal(Self, Self) -> Bool
 pub fn MfhdBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn MfhdBox::full_box_version(Self) -> UInt
-pub fn MfhdBox::hash(Self) -> Int
+pub fn MfhdBox::full_box_version(Self) -> UInt32
+pub fn MfhdBox::hash(Self) -> Int32
 pub fn MfhdBox::hash_combine(Self, Hasher) -> Unit
 pub fn MfhdBox::is_unknown_box(Self) -> Bool
-pub fn MfhdBox::new(UInt) -> Self
+pub fn MfhdBox::new(UInt32) -> Self
 pub fn MfhdBox::not_equal(Self, Self) -> Bool
 pub fn MfhdBox::to_repr(Self) -> @debug.Repr
 pub impl @box.BaseBox for MfhdBox
@@ -863,16 +900,17 @@ pub impl @box.FullBox for MfhdBox
 pub impl @bytes.Decode for MfhdBox
 pub impl @bytes.Encode for MfhdBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct MfraBox {
   tfra_boxes : Array[TfraBox]
   mfro_box : MfroBox
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn MfraBox::box_type(Self) -> @bytes.BoxType
 pub fn MfraBox::children(Self) -> Array[&@box.BaseBox]
 pub fn MfraBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn MfraBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn MfraBox::equal(Self, Self) -> Bool
-pub fn MfraBox::hash(Self) -> Int
+pub fn MfraBox::hash(Self) -> Int32
 pub fn MfraBox::hash_combine(Self, Hasher) -> Unit
 pub fn MfraBox::is_unknown_box(Self) -> Bool
 pub fn MfraBox::new(Array[TfraBox], MfroBox) -> Self
@@ -882,20 +920,21 @@ pub impl @box.BaseBox for MfraBox
 pub impl @bytes.Decode for MfraBox
 pub impl @bytes.Encode for MfraBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct MfroBox {
-  size : UInt
-} derive(Eq, Hash, @debug.Debug)
+  size : UInt32
+}
 pub fn MfroBox::box_type(Self) -> @bytes.BoxType
 pub fn MfroBox::children(Self) -> Array[&@box.BaseBox]
 pub fn MfroBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn MfroBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn MfroBox::equal(Self, Self) -> Bool
 pub fn MfroBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn MfroBox::full_box_version(Self) -> UInt
-pub fn MfroBox::hash(Self) -> Int
+pub fn MfroBox::full_box_version(Self) -> UInt32
+pub fn MfroBox::hash(Self) -> Int32
 pub fn MfroBox::hash_combine(Self, Hasher) -> Unit
 pub fn MfroBox::is_unknown_box(Self) -> Bool
-pub fn MfroBox::new(UInt) -> Self
+pub fn MfroBox::new(UInt32) -> Self
 pub fn MfroBox::not_equal(Self, Self) -> Bool
 pub fn MfroBox::to_repr(Self) -> @debug.Repr
 pub impl @box.BaseBox for MfroBox
@@ -903,18 +942,19 @@ pub impl @box.FullBox for MfroBox
 pub impl @bytes.Decode for MfroBox
 pub impl @bytes.Encode for MfroBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct MinfBox {
   media_header : MediaHeader?
   dinf_box : DinfBox
   stbl_box : StblBox
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn MinfBox::box_type(Self) -> @bytes.BoxType
 pub fn MinfBox::children(Self) -> Array[&@box.BaseBox]
 pub fn MinfBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn MinfBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn MinfBox::equal(Self, Self) -> Bool
-pub fn MinfBox::hash(Self) -> Int
+pub fn MinfBox::hash(Self) -> Int32
 pub fn MinfBox::hash_combine(Self, Hasher) -> Unit
 pub fn MinfBox::is_unknown_box(Self) -> Bool
 pub fn MinfBox::new(MediaHeader?, DinfBox, StblBox, Array[UnknownBox]) -> Self
@@ -924,17 +964,18 @@ pub impl @box.BaseBox for MinfBox
 pub impl @bytes.Decode for MinfBox
 pub impl @bytes.Encode for MinfBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct MoofBox {
   mfhd_box : MfhdBox
   traf_boxes : Array[TrafBox]
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn MoofBox::box_type(Self) -> @bytes.BoxType
 pub fn MoofBox::children(Self) -> Array[&@box.BaseBox]
 pub fn MoofBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn MoofBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn MoofBox::equal(Self, Self) -> Bool
-pub fn MoofBox::hash(Self) -> Int
+pub fn MoofBox::hash(Self) -> Int32
 pub fn MoofBox::hash_combine(Self, Hasher) -> Unit
 pub fn MoofBox::is_unknown_box(Self) -> Bool
 pub fn MoofBox::new(MfhdBox, Array[TrafBox], Array[UnknownBox]) -> Self
@@ -944,18 +985,19 @@ pub impl @box.BaseBox for MoofBox
 pub impl @bytes.Decode for MoofBox
 pub impl @bytes.Encode for MoofBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct MoovBox {
   mvhd_box : MvhdBox
   trak_boxes : Array[TrakBox]
   mvex_box : MvexBox?
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn MoovBox::box_type(Self) -> @bytes.BoxType
 pub fn MoovBox::children(Self) -> Array[&@box.BaseBox]
 pub fn MoovBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn MoovBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn MoovBox::equal(Self, Self) -> Bool
-pub fn MoovBox::hash(Self) -> Int
+pub fn MoovBox::hash(Self) -> Int32
 pub fn MoovBox::hash_combine(Self, Hasher) -> Unit
 pub fn MoovBox::is_unknown_box(Self) -> Bool
 pub fn MoovBox::mvex_box(Self) -> MvexBox?
@@ -967,17 +1009,18 @@ pub impl @box.BaseBox for MoovBox
 pub impl @bytes.Decode for MoovBox
 pub impl @bytes.Encode for MoovBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct Mp4aBox {
   audio : AudioSampleEntryFields
   esds_box : EsdsBox
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn Mp4aBox::box_type(Self) -> @bytes.BoxType
 pub fn Mp4aBox::children(Self) -> Array[&@box.BaseBox]
 pub fn Mp4aBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn Mp4aBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn Mp4aBox::equal(Self, Self) -> Bool
-pub fn Mp4aBox::hash(Self) -> Int
+pub fn Mp4aBox::hash(Self) -> Int32
 pub fn Mp4aBox::hash_combine(Self, Hasher) -> Unit
 pub fn Mp4aBox::is_unknown_box(Self) -> Bool
 pub fn Mp4aBox::new(AudioSampleEntryFields, EsdsBox, Array[UnknownBox]) -> Self
@@ -987,17 +1030,18 @@ pub impl @box.BaseBox for Mp4aBox
 pub impl @bytes.Decode for Mp4aBox
 pub impl @bytes.Encode for Mp4aBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct MvexBox {
   mehd_box : MehdBox?
   trex_boxes : Array[TrexBox]
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn MvexBox::box_type(Self) -> @bytes.BoxType
 pub fn MvexBox::children(Self) -> Array[&@box.BaseBox]
 pub fn MvexBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn MvexBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn MvexBox::equal(Self, Self) -> Bool
-pub fn MvexBox::hash(Self) -> Int
+pub fn MvexBox::hash(Self) -> Int32
 pub fn MvexBox::hash_combine(Self, Hasher) -> Unit
 pub fn MvexBox::is_unknown_box(Self) -> Bool
 pub fn MvexBox::new(MehdBox?, Array[TrexBox], Array[UnknownBox]) -> Self
@@ -1007,6 +1051,7 @@ pub impl @box.BaseBox for MvexBox
 pub impl @bytes.Decode for MvexBox
 pub impl @bytes.Encode for MvexBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct MvhdBox {
   creation_time : @bytes.Mp4FileTime
   modification_time : @bytes.Mp4FileTime
@@ -1014,23 +1059,23 @@ pub struct MvhdBox {
   duration : UInt64
   rate : @bytes.FixedPointNumber
   volume : @bytes.FixedPointNumber
-  matrix : Array[Int]
-  next_track_id : UInt
-} derive(Eq, Hash, @debug.Debug)
+  matrix : Array[Int32]
+  next_track_id : UInt32
+}
 pub fn MvhdBox::box_type(Self) -> @bytes.BoxType
 pub fn MvhdBox::children(Self) -> Array[&@box.BaseBox]
 pub fn MvhdBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
-pub fn MvhdBox::default_matrix() -> Array[Int]
+pub fn MvhdBox::default_matrix() -> Array[Int32]
 pub fn MvhdBox::default_rate() -> @bytes.FixedPointNumber
 pub fn MvhdBox::default_volume() -> @bytes.FixedPointNumber
 pub fn MvhdBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn MvhdBox::equal(Self, Self) -> Bool
 pub fn MvhdBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn MvhdBox::full_box_version(Self) -> UInt
-pub fn MvhdBox::hash(Self) -> Int
+pub fn MvhdBox::full_box_version(Self) -> UInt32
+pub fn MvhdBox::hash(Self) -> Int32
 pub fn MvhdBox::hash_combine(Self, Hasher) -> Unit
 pub fn MvhdBox::is_unknown_box(Self) -> Bool
-pub fn MvhdBox::new(@bytes.Mp4FileTime, @bytes.Mp4FileTime, @bytes.NonZeroU32, UInt64, @bytes.FixedPointNumber, @bytes.FixedPointNumber, Array[Int], UInt) -> Self
+pub fn MvhdBox::new(@bytes.Mp4FileTime, @bytes.Mp4FileTime, @bytes.NonZeroU32, UInt64, @bytes.FixedPointNumber, @bytes.FixedPointNumber, Array[Int32], UInt32) -> Self
 pub fn MvhdBox::not_equal(Self, Self) -> Bool
 pub fn MvhdBox::to_repr(Self) -> @debug.Repr
 pub impl @box.BaseBox for MvhdBox
@@ -1038,16 +1083,17 @@ pub impl @box.FullBox for MvhdBox
 pub impl @bytes.Decode for MvhdBox
 pub impl @bytes.Encode for MvhdBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct NmhdBox {
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn NmhdBox::box_type(Self) -> @bytes.BoxType
 pub fn NmhdBox::children(Self) -> Array[&@box.BaseBox]
 pub fn NmhdBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn NmhdBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn NmhdBox::equal(Self, Self) -> Bool
 pub fn NmhdBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn NmhdBox::full_box_version(Self) -> UInt
-pub fn NmhdBox::hash(Self) -> Int
+pub fn NmhdBox::full_box_version(Self) -> UInt32
+pub fn NmhdBox::hash(Self) -> Int32
 pub fn NmhdBox::hash_combine(Self, Hasher) -> Unit
 pub fn NmhdBox::is_unknown_box(Self) -> Bool
 pub fn NmhdBox::new() -> Self
@@ -1058,17 +1104,18 @@ pub impl @box.FullBox for NmhdBox
 pub impl @bytes.Decode for NmhdBox
 pub impl @bytes.Encode for NmhdBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct OpusBox {
   audio : AudioSampleEntryFields
   dops_box : DopsBox
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn OpusBox::box_type(Self) -> @bytes.BoxType
 pub fn OpusBox::children(Self) -> Array[&@box.BaseBox]
 pub fn OpusBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn OpusBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn OpusBox::equal(Self, Self) -> Bool
-pub fn OpusBox::hash(Self) -> Int
+pub fn OpusBox::hash(Self) -> Int32
 pub fn OpusBox::hash_combine(Self, Hasher) -> Unit
 pub fn OpusBox::is_unknown_box(Self) -> Bool
 pub fn OpusBox::new(AudioSampleEntryFields, DopsBox, Array[UnknownBox]) -> Self
@@ -1078,6 +1125,7 @@ pub impl @box.BaseBox for OpusBox
 pub impl @bytes.Decode for OpusBox
 pub impl @bytes.Encode for OpusBox
 
+#derive(@debug.Debug)
 pub(all) enum RootBox {
   Ftyp(FtypBox)
   Free(FreeBox)
@@ -1087,7 +1135,7 @@ pub(all) enum RootBox {
   Sidx(SidxBox)
   Mfra(MfraBox)
   Unknown(UnknownBox)
-} derive(@debug.Debug)
+}
 pub fn RootBox::box_type(Self) -> @bytes.BoxType
 pub fn RootBox::children(Self) -> Array[&@box.BaseBox]
 pub fn RootBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
@@ -1098,19 +1146,18 @@ pub impl @box.BaseBox for RootBox
 pub impl @bytes.Decode for RootBox
 pub impl @bytes.Encode for RootBox
 
-pub struct SampleAccessor {
-  // private fields
-}
+type SampleAccessor
 pub fn SampleAccessor::chunk(Self) -> ChunkAccessor
 pub fn SampleAccessor::composition_time_offset(Self) -> Int64?
 pub fn SampleAccessor::data_offset(Self) -> UInt64
-pub fn SampleAccessor::data_size(Self) -> UInt
-pub fn SampleAccessor::duration(Self) -> UInt
+pub fn SampleAccessor::data_size(Self) -> UInt32
+pub fn SampleAccessor::duration(Self) -> UInt32
 pub fn SampleAccessor::index(Self) -> @bytes.NonZeroU32
 pub fn SampleAccessor::is_sync_sample(Self) -> Bool
 pub fn SampleAccessor::sync_sample(Self) -> Self?
 pub fn SampleAccessor::timestamp(Self) -> UInt64
 
+#derive(Eq, Hash, @debug.Debug)
 pub(all) enum SampleEntry {
   Avc1(Avc1Box)
   Hev1(Hev1Box)
@@ -1125,73 +1172,73 @@ pub(all) enum SampleEntry {
   Wvtt(WvttBox)
   Tx3g(Tx3gBox)
   Unknown(UnknownBox)
-} derive(Eq, Hash, @debug.Debug)
-pub fn SampleEntry::audio_channel_count(Self) -> UInt?
-pub fn SampleEntry::audio_sample_rate(Self) -> UInt?
-pub fn SampleEntry::audio_sample_size(Self) -> UInt?
+}
+pub fn SampleEntry::audio_channel_count(Self) -> UInt32?
+pub fn SampleEntry::audio_sample_rate(Self) -> UInt32?
+pub fn SampleEntry::audio_sample_size(Self) -> UInt32?
 pub fn SampleEntry::box_type(Self) -> @bytes.BoxType
 pub fn SampleEntry::children(Self) -> Array[&@box.BaseBox]
 pub fn SampleEntry::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn SampleEntry::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn SampleEntry::equal(Self, Self) -> Bool
-pub fn SampleEntry::hash(Self) -> Int
+pub fn SampleEntry::hash(Self) -> Int32
 pub fn SampleEntry::hash_combine(Self, Hasher) -> Unit
 pub fn SampleEntry::is_unknown_box(Self) -> Bool
 pub fn SampleEntry::not_equal(Self, Self) -> Bool
 pub fn SampleEntry::to_repr(Self) -> @debug.Repr
-pub fn SampleEntry::video_resolution(Self) -> (UInt, UInt)?
+pub fn SampleEntry::video_resolution(Self) -> (UInt32, UInt32)?
 pub impl @box.BaseBox for SampleEntry
 pub impl @bytes.Decode for SampleEntry
 pub impl @bytes.Encode for SampleEntry
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct SampleFlags {
-  value : UInt
-} derive(Eq, Hash, @debug.Debug)
+  value : UInt32
+}
 pub fn SampleFlags::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn SampleFlags::empty() -> Self
 pub fn SampleFlags::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn SampleFlags::equal(Self, Self) -> Bool
-pub fn SampleFlags::from_fields(UInt, UInt, UInt, UInt, UInt, Bool, UInt) -> Self
-pub fn SampleFlags::get(Self) -> UInt
-pub fn SampleFlags::hash(Self) -> Int
+pub fn SampleFlags::from_fields(UInt32, UInt32, UInt32, UInt32, UInt32, Bool, UInt32) -> Self
+pub fn SampleFlags::get(Self) -> UInt32
+pub fn SampleFlags::hash(Self) -> Int32
 pub fn SampleFlags::hash_combine(Self, Hasher) -> Unit
-pub fn SampleFlags::is_leading(Self) -> UInt
-pub fn SampleFlags::new(UInt) -> Self
+pub fn SampleFlags::is_leading(Self) -> UInt32
+pub fn SampleFlags::new(UInt32) -> Self
 pub fn SampleFlags::not_equal(Self, Self) -> Bool
-pub fn SampleFlags::sample_degradation_priority(Self) -> UInt
-pub fn SampleFlags::sample_depends_on(Self) -> UInt
-pub fn SampleFlags::sample_has_redundancy(Self) -> UInt
-pub fn SampleFlags::sample_is_depended_on(Self) -> UInt
+pub fn SampleFlags::sample_degradation_priority(Self) -> UInt32
+pub fn SampleFlags::sample_depends_on(Self) -> UInt32
+pub fn SampleFlags::sample_has_redundancy(Self) -> UInt32
+pub fn SampleFlags::sample_is_depended_on(Self) -> UInt32
 pub fn SampleFlags::sample_is_non_sync_sample(Self) -> Bool
-pub fn SampleFlags::sample_padding_value(Self) -> UInt
+pub fn SampleFlags::sample_padding_value(Self) -> UInt32
 pub fn SampleFlags::to_repr(Self) -> @debug.Repr
 pub impl @bytes.Decode for SampleFlags
 pub impl @bytes.Encode for SampleFlags
 
-pub struct SampleTableAccessor {
-  // private fields
-}
-pub fn SampleTableAccessor::chunk_count(Self) -> UInt
+type SampleTableAccessor
+pub fn SampleTableAccessor::chunk_count(Self) -> UInt32
 pub fn SampleTableAccessor::chunks(Self) -> Iter[ChunkAccessor]
 pub fn SampleTableAccessor::get_chunk(Self, @bytes.NonZeroU32) -> ChunkAccessor?
 pub fn SampleTableAccessor::get_sample(Self, @bytes.NonZeroU32) -> SampleAccessor?
 pub fn SampleTableAccessor::get_sample_by_timestamp(Self, UInt64) -> SampleAccessor?
 pub fn SampleTableAccessor::new(StblBox) -> Self raise SampleTableAccessorError
-pub fn SampleTableAccessor::sample_count(Self) -> UInt
+pub fn SampleTableAccessor::sample_count(Self) -> UInt32
 pub fn SampleTableAccessor::samples(Self) -> Iter[SampleAccessor]
 pub fn SampleTableAccessor::stbl_box(Self) -> StblBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct SdtpBox {
   entries : Array[SdtpSampleFlags]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn SdtpBox::box_type(Self) -> @bytes.BoxType
 pub fn SdtpBox::children(Self) -> Array[&@box.BaseBox]
 pub fn SdtpBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn SdtpBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn SdtpBox::equal(Self, Self) -> Bool
 pub fn SdtpBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn SdtpBox::full_box_version(Self) -> UInt
-pub fn SdtpBox::hash(Self) -> Int
+pub fn SdtpBox::full_box_version(Self) -> UInt32
+pub fn SdtpBox::hash(Self) -> Int32
 pub fn SdtpBox::hash_combine(Self, Hasher) -> Unit
 pub fn SdtpBox::is_unknown_box(Self) -> Bool
 pub fn SdtpBox::new(Array[SdtpSampleFlags]) -> Self
@@ -1202,15 +1249,16 @@ pub impl @box.FullBox for SdtpBox
 pub impl @bytes.Decode for SdtpBox
 pub impl @bytes.Encode for SdtpBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct SdtpSampleFlags {
   value : Byte
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn SdtpSampleFlags::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn SdtpSampleFlags::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn SdtpSampleFlags::equal(Self, Self) -> Bool
 pub fn SdtpSampleFlags::from_fields(Byte, Byte, Byte, Byte) -> Self
 pub fn SdtpSampleFlags::get(Self) -> Byte
-pub fn SdtpSampleFlags::hash(Self) -> Int
+pub fn SdtpSampleFlags::hash(Self) -> Int32
 pub fn SdtpSampleFlags::hash_combine(Self, Hasher) -> Unit
 pub fn SdtpSampleFlags::is_leading(Self) -> Byte
 pub fn SdtpSampleFlags::not_equal(Self, Self) -> Bool
@@ -1221,24 +1269,25 @@ pub fn SdtpSampleFlags::to_repr(Self) -> @debug.Repr
 pub impl @bytes.Decode for SdtpSampleFlags
 pub impl @bytes.Encode for SdtpSampleFlags
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct SidxBox {
-  reference_id : UInt
-  timescale : UInt
+  reference_id : UInt32
+  timescale : UInt32
   earliest_presentation_time : UInt64
   first_offset : UInt64
   references : Array[SidxReference]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn SidxBox::box_type(Self) -> @bytes.BoxType
 pub fn SidxBox::children(Self) -> Array[&@box.BaseBox]
 pub fn SidxBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn SidxBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn SidxBox::equal(Self, Self) -> Bool
 pub fn SidxBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn SidxBox::full_box_version(Self) -> UInt
-pub fn SidxBox::hash(Self) -> Int
+pub fn SidxBox::full_box_version(Self) -> UInt32
+pub fn SidxBox::hash(Self) -> Int32
 pub fn SidxBox::hash_combine(Self, Hasher) -> Unit
 pub fn SidxBox::is_unknown_box(Self) -> Bool
-pub fn SidxBox::new(UInt, UInt, UInt64, UInt64, Array[SidxReference]) -> Self
+pub fn SidxBox::new(UInt32, UInt32, UInt64, UInt64, Array[SidxReference]) -> Self
 pub fn SidxBox::not_equal(Self, Self) -> Bool
 pub fn SidxBox::to_repr(Self) -> @debug.Repr
 pub impl @box.BaseBox for SidxBox
@@ -1246,27 +1295,29 @@ pub impl @box.FullBox for SidxBox
 pub impl @bytes.Decode for SidxBox
 pub impl @bytes.Encode for SidxBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct SidxReference {
   reference_type : Bool
-  referenced_size : UInt
-  subsegment_duration : UInt
+  referenced_size : UInt32
+  subsegment_duration : UInt32
   starts_with_sap : Bool
-  sap_type : UInt
-  sap_delta_time : UInt
-} derive(Eq, Hash, @debug.Debug)
+  sap_type : UInt32
+  sap_delta_time : UInt32
+}
 pub fn SidxReference::equal(Self, Self) -> Bool
-pub fn SidxReference::hash(Self) -> Int
+pub fn SidxReference::hash(Self) -> Int32
 pub fn SidxReference::hash_combine(Self, Hasher) -> Unit
-pub fn SidxReference::new(Bool, UInt, UInt, Bool, UInt, UInt) -> Self
+pub fn SidxReference::new(Bool, UInt32, UInt32, Bool, UInt32, UInt32) -> Self
 pub fn SidxReference::not_equal(Self, Self) -> Bool
 pub fn SidxReference::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct SlConfigDescriptor {
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn SlConfigDescriptor::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn SlConfigDescriptor::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn SlConfigDescriptor::equal(Self, Self) -> Bool
-pub fn SlConfigDescriptor::hash(Self) -> Int
+pub fn SlConfigDescriptor::hash(Self) -> Int32
 pub fn SlConfigDescriptor::hash_combine(Self, Hasher) -> Unit
 pub fn SlConfigDescriptor::new() -> Self
 pub fn SlConfigDescriptor::not_equal(Self, Self) -> Bool
@@ -1274,9 +1325,10 @@ pub fn SlConfigDescriptor::to_repr(Self) -> @debug.Repr
 pub impl @bytes.Decode for SlConfigDescriptor
 pub impl @bytes.Encode for SlConfigDescriptor
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct SmhdBox {
   balance : @bytes.FixedPointNumber
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn SmhdBox::box_type(Self) -> @bytes.BoxType
 pub fn SmhdBox::children(Self) -> Array[&@box.BaseBox]
 pub fn SmhdBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
@@ -1284,8 +1336,8 @@ pub fn SmhdBox::default_balance() -> @bytes.FixedPointNumber
 pub fn SmhdBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn SmhdBox::equal(Self, Self) -> Bool
 pub fn SmhdBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn SmhdBox::full_box_version(Self) -> UInt
-pub fn SmhdBox::hash(Self) -> Int
+pub fn SmhdBox::full_box_version(Self) -> UInt32
+pub fn SmhdBox::hash(Self) -> Int32
 pub fn SmhdBox::hash_combine(Self, Hasher) -> Unit
 pub fn SmhdBox::is_unknown_box(Self) -> Bool
 pub fn SmhdBox::new(@bytes.FixedPointNumber) -> Self
@@ -1296,6 +1348,7 @@ pub impl @box.FullBox for SmhdBox
 pub impl @bytes.Decode for SmhdBox
 pub impl @bytes.Encode for SmhdBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct StblBox {
   stsd_box : StsdBox
   stts_box : SttsBox
@@ -1307,13 +1360,13 @@ pub struct StblBox {
   stss_box : StssBox?
   sdtp_box : SdtpBox?
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn StblBox::box_type(Self) -> @bytes.BoxType
 pub fn StblBox::children(Self) -> Array[&@box.BaseBox]
 pub fn StblBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn StblBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn StblBox::equal(Self, Self) -> Bool
-pub fn StblBox::hash(Self) -> Int
+pub fn StblBox::hash(Self) -> Int32
 pub fn StblBox::hash_combine(Self, Hasher) -> Unit
 pub fn StblBox::is_unknown_box(Self) -> Bool
 pub fn StblBox::new(StsdBox, SttsBox, CttsBox?, CslgBox?, StscBox, StszBox, @bytes.Either[StcoBox, Co64Box], StssBox?, SdtpBox?, Array[UnknownBox]) -> Self
@@ -1323,20 +1376,21 @@ pub impl @box.BaseBox for StblBox
 pub impl @bytes.Decode for StblBox
 pub impl @bytes.Encode for StblBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct StcoBox {
-  chunk_offsets : Array[UInt]
-} derive(Eq, Hash, @debug.Debug)
+  chunk_offsets : Array[UInt32]
+}
 pub fn StcoBox::box_type(Self) -> @bytes.BoxType
 pub fn StcoBox::children(Self) -> Array[&@box.BaseBox]
 pub fn StcoBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn StcoBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn StcoBox::equal(Self, Self) -> Bool
 pub fn StcoBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn StcoBox::full_box_version(Self) -> UInt
-pub fn StcoBox::hash(Self) -> Int
+pub fn StcoBox::full_box_version(Self) -> UInt32
+pub fn StcoBox::hash(Self) -> Int32
 pub fn StcoBox::hash_combine(Self, Hasher) -> Unit
 pub fn StcoBox::is_unknown_box(Self) -> Bool
-pub fn StcoBox::new(Array[UInt]) -> Self
+pub fn StcoBox::new(Array[UInt32]) -> Self
 pub fn StcoBox::not_equal(Self, Self) -> Bool
 pub fn StcoBox::to_repr(Self) -> @debug.Repr
 pub impl @box.BaseBox for StcoBox
@@ -1344,16 +1398,17 @@ pub impl @box.FullBox for StcoBox
 pub impl @bytes.Decode for StcoBox
 pub impl @bytes.Encode for StcoBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct SthdBox {
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn SthdBox::box_type(Self) -> @bytes.BoxType
 pub fn SthdBox::children(Self) -> Array[&@box.BaseBox]
 pub fn SthdBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn SthdBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn SthdBox::equal(Self, Self) -> Bool
 pub fn SthdBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn SthdBox::full_box_version(Self) -> UInt
-pub fn SthdBox::hash(Self) -> Int
+pub fn SthdBox::full_box_version(Self) -> UInt32
+pub fn SthdBox::hash(Self) -> Int32
 pub fn SthdBox::hash_combine(Self, Hasher) -> Unit
 pub fn SthdBox::is_unknown_box(Self) -> Bool
 pub fn SthdBox::new() -> Self
@@ -1364,19 +1419,20 @@ pub impl @box.FullBox for SthdBox
 pub impl @bytes.Decode for SthdBox
 pub impl @bytes.Encode for SthdBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct StppBox {
   data_reference_index : @bytes.NonZeroU16
   namespace_uri : @bytes.Utf8String
   schema_location : @bytes.Utf8String
   auxiliary_mime_types : @bytes.Utf8String
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn StppBox::box_type(Self) -> @bytes.BoxType
 pub fn StppBox::children(Self) -> Array[&@box.BaseBox]
 pub fn StppBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn StppBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn StppBox::equal(Self, Self) -> Bool
-pub fn StppBox::hash(Self) -> Int
+pub fn StppBox::hash(Self) -> Int32
 pub fn StppBox::hash_combine(Self, Hasher) -> Unit
 pub fn StppBox::is_unknown_box(Self) -> Bool
 pub fn StppBox::new(@bytes.NonZeroU16, @bytes.Utf8String, @bytes.Utf8String, @bytes.Utf8String, Array[UnknownBox]) -> Self
@@ -1386,17 +1442,18 @@ pub impl @box.BaseBox for StppBox
 pub impl @bytes.Decode for StppBox
 pub impl @bytes.Encode for StppBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct StscBox {
   entries : Array[StscEntry]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn StscBox::box_type(Self) -> @bytes.BoxType
 pub fn StscBox::children(Self) -> Array[&@box.BaseBox]
 pub fn StscBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn StscBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn StscBox::equal(Self, Self) -> Bool
 pub fn StscBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn StscBox::full_box_version(Self) -> UInt
-pub fn StscBox::hash(Self) -> Int
+pub fn StscBox::full_box_version(Self) -> UInt32
+pub fn StscBox::hash(Self) -> Int32
 pub fn StscBox::hash_combine(Self, Hasher) -> Unit
 pub fn StscBox::is_unknown_box(Self) -> Bool
 pub fn StscBox::new(Array[StscEntry]) -> Self
@@ -1407,29 +1464,31 @@ pub impl @box.FullBox for StscBox
 pub impl @bytes.Decode for StscBox
 pub impl @bytes.Encode for StscBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct StscEntry {
   first_chunk : @bytes.NonZeroU32
-  sample_per_chunk : UInt
+  sample_per_chunk : UInt32
   sample_description_index : @bytes.NonZeroU32
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn StscEntry::equal(Self, Self) -> Bool
-pub fn StscEntry::hash(Self) -> Int
+pub fn StscEntry::hash(Self) -> Int32
 pub fn StscEntry::hash_combine(Self, Hasher) -> Unit
-pub fn StscEntry::new(@bytes.NonZeroU32, UInt, @bytes.NonZeroU32) -> Self
+pub fn StscEntry::new(@bytes.NonZeroU32, UInt32, @bytes.NonZeroU32) -> Self
 pub fn StscEntry::not_equal(Self, Self) -> Bool
 pub fn StscEntry::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct StsdBox {
   entries : Array[SampleEntry]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn StsdBox::box_type(Self) -> @bytes.BoxType
 pub fn StsdBox::children(Self) -> Array[&@box.BaseBox]
 pub fn StsdBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn StsdBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn StsdBox::equal(Self, Self) -> Bool
 pub fn StsdBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn StsdBox::full_box_version(Self) -> UInt
-pub fn StsdBox::hash(Self) -> Int
+pub fn StsdBox::full_box_version(Self) -> UInt32
+pub fn StsdBox::hash(Self) -> Int32
 pub fn StsdBox::hash_combine(Self, Hasher) -> Unit
 pub fn StsdBox::is_unknown_box(Self) -> Bool
 pub fn StsdBox::new(Array[SampleEntry]) -> Self
@@ -1440,17 +1499,18 @@ pub impl @box.FullBox for StsdBox
 pub impl @bytes.Decode for StsdBox
 pub impl @bytes.Encode for StsdBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct StssBox {
   sample_numbers : Array[@bytes.NonZeroU32]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn StssBox::box_type(Self) -> @bytes.BoxType
 pub fn StssBox::children(Self) -> Array[&@box.BaseBox]
 pub fn StssBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn StssBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn StssBox::equal(Self, Self) -> Bool
 pub fn StssBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn StssBox::full_box_version(Self) -> UInt
-pub fn StssBox::hash(Self) -> Int
+pub fn StssBox::full_box_version(Self) -> UInt32
+pub fn StssBox::hash(Self) -> Int32
 pub fn StssBox::hash_combine(Self, Hasher) -> Unit
 pub fn StssBox::is_unknown_box(Self) -> Bool
 pub fn StssBox::new(Array[@bytes.NonZeroU32]) -> Self
@@ -1461,18 +1521,19 @@ pub impl @box.FullBox for StssBox
 pub impl @bytes.Decode for StssBox
 pub impl @bytes.Encode for StssBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub(all) enum StszBox {
-  Fixed(sample_size~ : @bytes.NonZeroU32, sample_count~ : UInt)
-  Variable(entry_sizes~ : Array[UInt])
-} derive(Eq, Hash, @debug.Debug)
+  Fixed(sample_size~ : @bytes.NonZeroU32, sample_count~ : UInt32)
+  Variable(entry_sizes~ : Array[UInt32])
+}
 pub fn StszBox::box_type(Self) -> @bytes.BoxType
 pub fn StszBox::children(Self) -> Array[&@box.BaseBox]
 pub fn StszBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn StszBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn StszBox::equal(Self, Self) -> Bool
 pub fn StszBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn StszBox::full_box_version(Self) -> UInt
-pub fn StszBox::hash(Self) -> Int
+pub fn StszBox::full_box_version(Self) -> UInt32
+pub fn StszBox::hash(Self) -> Int32
 pub fn StszBox::hash_combine(Self, Hasher) -> Unit
 pub fn StszBox::is_unknown_box(Self) -> Bool
 pub fn StszBox::not_equal(Self, Self) -> Bool
@@ -1482,18 +1543,19 @@ pub impl @box.FullBox for StszBox
 pub impl @bytes.Decode for StszBox
 pub impl @bytes.Encode for StszBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct SttsBox {
   entries : Array[SttsEntry]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn SttsBox::box_type(Self) -> @bytes.BoxType
 pub fn SttsBox::children(Self) -> Array[&@box.BaseBox]
 pub fn SttsBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn SttsBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn SttsBox::equal(Self, Self) -> Bool
-pub fn SttsBox::from_sample_deltas(Iter[UInt]) -> Self raise @bytes.Mp4Error
+pub fn SttsBox::from_sample_deltas(Iter[UInt32]) -> Self raise @bytes.Mp4Error
 pub fn SttsBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn SttsBox::full_box_version(Self) -> UInt
-pub fn SttsBox::hash(Self) -> Int
+pub fn SttsBox::full_box_version(Self) -> UInt32
+pub fn SttsBox::hash(Self) -> Int32
 pub fn SttsBox::hash_combine(Self, Hasher) -> Unit
 pub fn SttsBox::is_unknown_box(Self) -> Bool
 pub fn SttsBox::new(Array[SttsEntry]) -> Self
@@ -1504,47 +1566,50 @@ pub impl @box.FullBox for SttsBox
 pub impl @bytes.Decode for SttsBox
 pub impl @bytes.Encode for SttsBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct SttsEntry {
-  sample_count : UInt
-  sample_delta : UInt
-} derive(Eq, Hash, @debug.Debug)
+  sample_count : UInt32
+  sample_delta : UInt32
+}
 pub fn SttsEntry::equal(Self, Self) -> Bool
-pub fn SttsEntry::hash(Self) -> Int
+pub fn SttsEntry::hash(Self) -> Int32
 pub fn SttsEntry::hash_combine(Self, Hasher) -> Unit
-pub fn SttsEntry::new(UInt, UInt) -> Self
+pub fn SttsEntry::new(UInt32, UInt32) -> Self
 pub fn SttsEntry::not_equal(Self, Self) -> Bool
 pub fn SttsEntry::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct StyleRecord {
-  start_char : UInt
-  end_char : UInt
-  font_id : UInt
-  face_style_flags : UInt
-  font_size : UInt
+  start_char : UInt32
+  end_char : UInt32
+  font_id : UInt32
+  face_style_flags : UInt32
+  font_size : UInt32
   text_color_rgba : Bytes
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn StyleRecord::equal(Self, Self) -> Bool
-pub fn StyleRecord::hash(Self) -> Int
+pub fn StyleRecord::hash(Self) -> Int32
 pub fn StyleRecord::hash_combine(Self, Hasher) -> Unit
-pub fn StyleRecord::new(UInt, UInt, UInt, UInt, UInt, Bytes) -> Self
+pub fn StyleRecord::new(UInt32, UInt32, UInt32, UInt32, UInt32, Bytes) -> Self
 pub fn StyleRecord::not_equal(Self, Self) -> Bool
 pub fn StyleRecord::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct TfdtBox {
-  version : UInt
+  version : UInt32
   base_media_decode_time : UInt64
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn TfdtBox::box_type(Self) -> @bytes.BoxType
 pub fn TfdtBox::children(Self) -> Array[&@box.BaseBox]
 pub fn TfdtBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn TfdtBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn TfdtBox::equal(Self, Self) -> Bool
 pub fn TfdtBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn TfdtBox::full_box_version(Self) -> UInt
-pub fn TfdtBox::hash(Self) -> Int
+pub fn TfdtBox::full_box_version(Self) -> UInt32
+pub fn TfdtBox::hash(Self) -> Int32
 pub fn TfdtBox::hash_combine(Self, Hasher) -> Unit
 pub fn TfdtBox::is_unknown_box(Self) -> Bool
-pub fn TfdtBox::new(UInt, UInt64) -> Self
+pub fn TfdtBox::new(UInt32, UInt64) -> Self
 pub fn TfdtBox::not_equal(Self, Self) -> Bool
 pub fn TfdtBox::to_repr(Self) -> @debug.Repr
 pub impl @box.BaseBox for TfdtBox
@@ -1552,27 +1617,28 @@ pub impl @box.FullBox for TfdtBox
 pub impl @bytes.Decode for TfdtBox
 pub impl @bytes.Encode for TfdtBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct TfhdBox {
-  track_id : UInt
+  track_id : UInt32
   base_data_offset : UInt64?
-  sample_description_index : UInt?
-  default_sample_duration : UInt?
-  default_sample_size : UInt?
+  sample_description_index : UInt32?
+  default_sample_duration : UInt32?
+  default_sample_size : UInt32?
   default_sample_flags : SampleFlags?
   duration_is_empty : Bool
   default_base_is_moof : Bool
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn TfhdBox::box_type(Self) -> @bytes.BoxType
 pub fn TfhdBox::children(Self) -> Array[&@box.BaseBox]
 pub fn TfhdBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn TfhdBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn TfhdBox::equal(Self, Self) -> Bool
 pub fn TfhdBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn TfhdBox::full_box_version(Self) -> UInt
-pub fn TfhdBox::hash(Self) -> Int
+pub fn TfhdBox::full_box_version(Self) -> UInt32
+pub fn TfhdBox::hash(Self) -> Int32
 pub fn TfhdBox::hash_combine(Self, Hasher) -> Unit
 pub fn TfhdBox::is_unknown_box(Self) -> Bool
-pub fn TfhdBox::new(UInt, UInt64?, UInt?, UInt?, UInt?, SampleFlags?, Bool, Bool) -> Self
+pub fn TfhdBox::new(UInt32, UInt64?, UInt32?, UInt32?, UInt32?, SampleFlags?, Bool, Bool) -> Self
 pub fn TfhdBox::not_equal(Self, Self) -> Bool
 pub fn TfhdBox::to_repr(Self) -> @debug.Repr
 pub impl @box.BaseBox for TfhdBox
@@ -1580,25 +1646,26 @@ pub impl @box.FullBox for TfhdBox
 pub impl @bytes.Decode for TfhdBox
 pub impl @bytes.Encode for TfhdBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct TfraBox {
-  version : UInt
-  track_id : UInt
-  length_size_of_traf_num : UInt
-  length_size_of_trun_num : UInt
-  length_size_of_sample_num : UInt
+  version : UInt32
+  track_id : UInt32
+  length_size_of_traf_num : UInt32
+  length_size_of_trun_num : UInt32
+  length_size_of_sample_num : UInt32
   entries : Array[TfraEntry]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn TfraBox::box_type(Self) -> @bytes.BoxType
 pub fn TfraBox::children(Self) -> Array[&@box.BaseBox]
 pub fn TfraBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn TfraBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn TfraBox::equal(Self, Self) -> Bool
 pub fn TfraBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn TfraBox::full_box_version(Self) -> UInt
-pub fn TfraBox::hash(Self) -> Int
+pub fn TfraBox::full_box_version(Self) -> UInt32
+pub fn TfraBox::hash(Self) -> Int32
 pub fn TfraBox::hash_combine(Self, Hasher) -> Unit
 pub fn TfraBox::is_unknown_box(Self) -> Bool
-pub fn TfraBox::new(UInt, UInt, UInt, UInt, UInt, Array[TfraEntry]) -> Self
+pub fn TfraBox::new(UInt32, UInt32, UInt32, UInt32, UInt32, Array[TfraEntry]) -> Self
 pub fn TfraBox::not_equal(Self, Self) -> Bool
 pub fn TfraBox::to_repr(Self) -> @debug.Repr
 pub impl @box.BaseBox for TfraBox
@@ -1606,20 +1673,22 @@ pub impl @box.FullBox for TfraBox
 pub impl @bytes.Decode for TfraBox
 pub impl @bytes.Encode for TfraBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct TfraEntry {
   time : UInt64
   moof_offset : UInt64
-  traf_number : UInt
-  trun_number : UInt
-  sample_number : UInt
-} derive(Eq, Hash, @debug.Debug)
+  traf_number : UInt32
+  trun_number : UInt32
+  sample_number : UInt32
+}
 pub fn TfraEntry::equal(Self, Self) -> Bool
-pub fn TfraEntry::hash(Self) -> Int
+pub fn TfraEntry::hash(Self) -> Int32
 pub fn TfraEntry::hash_combine(Self, Hasher) -> Unit
-pub fn TfraEntry::new(UInt64, UInt64, UInt, UInt, UInt) -> Self
+pub fn TfraEntry::new(UInt64, UInt64, UInt32, UInt32, UInt32) -> Self
 pub fn TfraEntry::not_equal(Self, Self) -> Bool
 pub fn TfraEntry::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct TkhdBox {
   flag_track_enabled : Bool
   flag_track_in_movie : Bool
@@ -1627,31 +1696,31 @@ pub struct TkhdBox {
   flag_track_size_is_aspect_ratio : Bool
   creation_time : @bytes.Mp4FileTime
   modification_time : @bytes.Mp4FileTime
-  track_id : UInt
+  track_id : UInt32
   duration : UInt64
   layer : Int16
   alternate_group : Int16
   volume : @bytes.FixedPointNumber
-  matrix : Array[Int]
+  matrix : Array[Int32]
   width : @bytes.FixedPointNumber
   height : @bytes.FixedPointNumber
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn TkhdBox::box_type(Self) -> @bytes.BoxType
 pub fn TkhdBox::children(Self) -> Array[&@box.BaseBox]
 pub fn TkhdBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn TkhdBox::default_alternate_group() -> Int16
 pub fn TkhdBox::default_audio_volume() -> @bytes.FixedPointNumber
 pub fn TkhdBox::default_layer() -> Int16
-pub fn TkhdBox::default_matrix() -> Array[Int]
+pub fn TkhdBox::default_matrix() -> Array[Int32]
 pub fn TkhdBox::default_video_volume() -> @bytes.FixedPointNumber
 pub fn TkhdBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn TkhdBox::equal(Self, Self) -> Bool
 pub fn TkhdBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn TkhdBox::full_box_version(Self) -> UInt
-pub fn TkhdBox::hash(Self) -> Int
+pub fn TkhdBox::full_box_version(Self) -> UInt32
+pub fn TkhdBox::hash(Self) -> Int32
 pub fn TkhdBox::hash_combine(Self, Hasher) -> Unit
 pub fn TkhdBox::is_unknown_box(Self) -> Bool
-pub fn TkhdBox::new(Bool, Bool, Bool, Bool, @bytes.Mp4FileTime, @bytes.Mp4FileTime, UInt, UInt64, Int16, Int16, @bytes.FixedPointNumber, Array[Int], @bytes.FixedPointNumber, @bytes.FixedPointNumber) -> Self
+pub fn TkhdBox::new(Bool, Bool, Bool, Bool, @bytes.Mp4FileTime, @bytes.Mp4FileTime, UInt32, UInt64, Int16, Int16, @bytes.FixedPointNumber, Array[Int32], @bytes.FixedPointNumber, @bytes.FixedPointNumber) -> Self
 pub fn TkhdBox::not_equal(Self, Self) -> Bool
 pub fn TkhdBox::to_repr(Self) -> @debug.Repr
 pub impl @box.BaseBox for TkhdBox
@@ -1659,18 +1728,19 @@ pub impl @box.FullBox for TkhdBox
 pub impl @bytes.Decode for TkhdBox
 pub impl @bytes.Encode for TkhdBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct TrafBox {
   tfhd_box : TfhdBox
   tfdt_box : TfdtBox?
   trun_boxes : Array[TrunBox]
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn TrafBox::box_type(Self) -> @bytes.BoxType
 pub fn TrafBox::children(Self) -> Array[&@box.BaseBox]
 pub fn TrafBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn TrafBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn TrafBox::equal(Self, Self) -> Bool
-pub fn TrafBox::hash(Self) -> Int
+pub fn TrafBox::hash(Self) -> Int32
 pub fn TrafBox::hash_combine(Self, Hasher) -> Unit
 pub fn TrafBox::is_unknown_box(Self) -> Bool
 pub fn TrafBox::new(TfhdBox, TfdtBox?, Array[TrunBox], Array[UnknownBox]) -> Self
@@ -1680,18 +1750,19 @@ pub impl @box.BaseBox for TrafBox
 pub impl @bytes.Decode for TrafBox
 pub impl @bytes.Encode for TrafBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct TrakBox {
   tkhd_box : TkhdBox
   edts_box : EdtsBox?
   mdia_box : MdiaBox
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn TrakBox::box_type(Self) -> @bytes.BoxType
 pub fn TrakBox::children(Self) -> Array[&@box.BaseBox]
 pub fn TrakBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn TrakBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn TrakBox::equal(Self, Self) -> Bool
-pub fn TrakBox::hash(Self) -> Int
+pub fn TrakBox::hash(Self) -> Int32
 pub fn TrakBox::hash_combine(Self, Hasher) -> Unit
 pub fn TrakBox::is_unknown_box(Self) -> Bool
 pub fn TrakBox::new(TkhdBox, EdtsBox?, MdiaBox, Array[UnknownBox]) -> Self
@@ -1701,24 +1772,25 @@ pub impl @box.BaseBox for TrakBox
 pub impl @bytes.Decode for TrakBox
 pub impl @bytes.Encode for TrakBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct TrexBox {
-  track_id : UInt
-  default_sample_description_index : UInt
-  default_sample_duration : UInt
-  default_sample_size : UInt
+  track_id : UInt32
+  default_sample_description_index : UInt32
+  default_sample_duration : UInt32
+  default_sample_size : UInt32
   default_sample_flags : SampleFlags
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn TrexBox::box_type(Self) -> @bytes.BoxType
 pub fn TrexBox::children(Self) -> Array[&@box.BaseBox]
 pub fn TrexBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn TrexBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn TrexBox::equal(Self, Self) -> Bool
 pub fn TrexBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn TrexBox::full_box_version(Self) -> UInt
-pub fn TrexBox::hash(Self) -> Int
+pub fn TrexBox::full_box_version(Self) -> UInt32
+pub fn TrexBox::hash(Self) -> Int32
 pub fn TrexBox::hash_combine(Self, Hasher) -> Unit
 pub fn TrexBox::is_unknown_box(Self) -> Bool
-pub fn TrexBox::new(UInt, UInt, UInt, UInt, SampleFlags) -> Self
+pub fn TrexBox::new(UInt32, UInt32, UInt32, UInt32, SampleFlags) -> Self
 pub fn TrexBox::not_equal(Self, Self) -> Bool
 pub fn TrexBox::to_repr(Self) -> @debug.Repr
 pub impl @box.BaseBox for TrexBox
@@ -1726,22 +1798,23 @@ pub impl @box.FullBox for TrexBox
 pub impl @bytes.Decode for TrexBox
 pub impl @bytes.Encode for TrexBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct TrunBox {
-  data_offset : Int?
+  data_offset : Int32?
   first_sample_flags : SampleFlags?
   samples : Array[TrunSample]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn TrunBox::box_type(Self) -> @bytes.BoxType
 pub fn TrunBox::children(Self) -> Array[&@box.BaseBox]
 pub fn TrunBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn TrunBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn TrunBox::equal(Self, Self) -> Bool
 pub fn TrunBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn TrunBox::full_box_version(Self) -> UInt
-pub fn TrunBox::hash(Self) -> Int
+pub fn TrunBox::full_box_version(Self) -> UInt32
+pub fn TrunBox::hash(Self) -> Int32
 pub fn TrunBox::hash_combine(Self, Hasher) -> Unit
 pub fn TrunBox::is_unknown_box(Self) -> Bool
-pub fn TrunBox::new(Int?, SampleFlags?, Array[TrunSample]) -> Self
+pub fn TrunBox::new(Int32?, SampleFlags?, Array[TrunSample]) -> Self
 pub fn TrunBox::not_equal(Self, Self) -> Bool
 pub fn TrunBox::to_repr(Self) -> @debug.Repr
 pub impl @box.BaseBox for TrunBox
@@ -1749,57 +1822,60 @@ pub impl @box.FullBox for TrunBox
 pub impl @bytes.Decode for TrunBox
 pub impl @bytes.Encode for TrunBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct TrunSample {
-  duration : UInt?
-  size : UInt?
+  duration : UInt32?
+  size : UInt32?
   flags : SampleFlags?
   composition_time_offset : Int64?
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn TrunSample::equal(Self, Self) -> Bool
-pub fn TrunSample::hash(Self) -> Int
+pub fn TrunSample::hash(Self) -> Int32
 pub fn TrunSample::hash_combine(Self, Hasher) -> Unit
-pub fn TrunSample::new(UInt?, UInt?, SampleFlags?, Int64?) -> Self
+pub fn TrunSample::new(UInt32?, UInt32?, SampleFlags?, Int64?) -> Self
 pub fn TrunSample::not_equal(Self, Self) -> Bool
 pub fn TrunSample::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct Tx3gBox {
   data_reference_index : @bytes.NonZeroU16
-  display_flags : UInt
-  horizontal_justification : Int
-  vertical_justification : Int
+  display_flags : UInt32
+  horizontal_justification : Int32
+  vertical_justification : Int32
   background_color_rgba : Bytes
   default_text_box : BoxRecord
   default_style : StyleRecord
   ftab_box : FtabBox
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn Tx3gBox::box_type(Self) -> @bytes.BoxType
 pub fn Tx3gBox::children(Self) -> Array[&@box.BaseBox]
 pub fn Tx3gBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn Tx3gBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn Tx3gBox::equal(Self, Self) -> Bool
-pub fn Tx3gBox::hash(Self) -> Int
+pub fn Tx3gBox::hash(Self) -> Int32
 pub fn Tx3gBox::hash_combine(Self, Hasher) -> Unit
 pub fn Tx3gBox::is_unknown_box(Self) -> Bool
-pub fn Tx3gBox::new(@bytes.NonZeroU16, UInt, Int, Int, Bytes, BoxRecord, StyleRecord, FtabBox, Array[UnknownBox]) -> Self
+pub fn Tx3gBox::new(@bytes.NonZeroU16, UInt32, Int32, Int32, Bytes, BoxRecord, StyleRecord, FtabBox, Array[UnknownBox]) -> Self
 pub fn Tx3gBox::not_equal(Self, Self) -> Bool
 pub fn Tx3gBox::to_repr(Self) -> @debug.Repr
 pub impl @box.BaseBox for Tx3gBox
 pub impl @bytes.Decode for Tx3gBox
 pub impl @bytes.Encode for Tx3gBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct UnknownBox {
   box_type : @bytes.BoxType
   box_size : @box.BoxSize
   payload : Bytes
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn UnknownBox::box_type(Self) -> @bytes.BoxType
 pub fn UnknownBox::children(Self) -> Array[&@box.BaseBox]
 pub fn UnknownBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn UnknownBox::decode_top_level(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn UnknownBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn UnknownBox::equal(Self, Self) -> Bool
-pub fn UnknownBox::hash(Self) -> Int
+pub fn UnknownBox::hash(Self) -> Int32
 pub fn UnknownBox::hash_combine(Self, Hasher) -> Unit
 pub fn UnknownBox::is_unknown_box(Self) -> Bool
 pub fn UnknownBox::new(@bytes.BoxType, @box.BoxSize, Bytes) -> Self
@@ -1809,17 +1885,18 @@ pub impl @box.BaseBox for UnknownBox
 pub impl @bytes.Decode for UnknownBox
 pub impl @bytes.Encode for UnknownBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct UrlBox {
   location : @bytes.Utf8String?
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn UrlBox::box_type(Self) -> @bytes.BoxType
 pub fn UrlBox::children(Self) -> Array[&@box.BaseBox]
 pub fn UrlBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn UrlBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn UrlBox::equal(Self, Self) -> Bool
 pub fn UrlBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn UrlBox::full_box_version(Self) -> UInt
-pub fn UrlBox::hash(Self) -> Int
+pub fn UrlBox::full_box_version(Self) -> UInt32
+pub fn UrlBox::hash(Self) -> Int32
 pub fn UrlBox::hash_combine(Self, Hasher) -> Unit
 pub fn UrlBox::is_unknown_box(Self) -> Bool
 pub fn UrlBox::local_file() -> Self
@@ -1831,37 +1908,39 @@ pub impl @box.FullBox for UrlBox
 pub impl @bytes.Decode for UrlBox
 pub impl @bytes.Encode for UrlBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct VisualSampleEntryFields {
   data_reference_index : @bytes.NonZeroU16
-  width : UInt
-  height : UInt
+  width : UInt32
+  height : UInt32
   horizresolution : @bytes.FixedPointNumber
   vertresolution : @bytes.FixedPointNumber
-  frame_count : UInt
+  frame_count : UInt32
   compressorname : Bytes
-  depth : UInt
-} derive(Eq, Hash, @debug.Debug)
+  depth : UInt32
+}
 pub fn VisualSampleEntryFields::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn VisualSampleEntryFields::default_data_reference_index() -> @bytes.NonZeroU16
-pub fn VisualSampleEntryFields::default_depth() -> UInt
-pub fn VisualSampleEntryFields::default_frame_count() -> UInt
+pub fn VisualSampleEntryFields::default_depth() -> UInt32
+pub fn VisualSampleEntryFields::default_frame_count() -> UInt32
 pub fn VisualSampleEntryFields::default_horizresolution() -> @bytes.FixedPointNumber
 pub fn VisualSampleEntryFields::default_vertresolution() -> @bytes.FixedPointNumber
 pub fn VisualSampleEntryFields::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn VisualSampleEntryFields::equal(Self, Self) -> Bool
-pub fn VisualSampleEntryFields::hash(Self) -> Int
+pub fn VisualSampleEntryFields::hash(Self) -> Int32
 pub fn VisualSampleEntryFields::hash_combine(Self, Hasher) -> Unit
-pub fn VisualSampleEntryFields::new(@bytes.NonZeroU16, UInt, UInt, @bytes.FixedPointNumber, @bytes.FixedPointNumber, UInt, Bytes, UInt) -> Self raise @bytes.Mp4Error
+pub fn VisualSampleEntryFields::new(@bytes.NonZeroU16, UInt32, UInt32, @bytes.FixedPointNumber, @bytes.FixedPointNumber, UInt32, Bytes, UInt32) -> Self raise @bytes.Mp4Error
 pub fn VisualSampleEntryFields::not_equal(Self, Self) -> Bool
 pub fn VisualSampleEntryFields::null_compressorname() -> Bytes
 pub fn VisualSampleEntryFields::to_repr(Self) -> @debug.Repr
 pub impl @bytes.Decode for VisualSampleEntryFields
 pub impl @bytes.Encode for VisualSampleEntryFields
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct VmhdBox {
   graphicsmode : UInt16
   opcolor : Array[UInt16]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn VmhdBox::box_type(Self) -> @bytes.BoxType
 pub fn VmhdBox::children(Self) -> Array[&@box.BaseBox]
 pub fn VmhdBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
@@ -1870,8 +1949,8 @@ pub fn VmhdBox::default_opcolor() -> Array[UInt16]
 pub fn VmhdBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn VmhdBox::equal(Self, Self) -> Bool
 pub fn VmhdBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn VmhdBox::full_box_version(Self) -> UInt
-pub fn VmhdBox::hash(Self) -> Int
+pub fn VmhdBox::full_box_version(Self) -> UInt32
+pub fn VmhdBox::hash(Self) -> Int32
 pub fn VmhdBox::hash_combine(Self, Hasher) -> Unit
 pub fn VmhdBox::is_unknown_box(Self) -> Bool
 pub fn VmhdBox::new(UInt16, Array[UInt16]) -> Self
@@ -1882,17 +1961,18 @@ pub impl @box.FullBox for VmhdBox
 pub impl @bytes.Decode for VmhdBox
 pub impl @bytes.Encode for VmhdBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct Vp08Box {
   visual : VisualSampleEntryFields
   vpcc_box : VpccBox
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn Vp08Box::box_type(Self) -> @bytes.BoxType
 pub fn Vp08Box::children(Self) -> Array[&@box.BaseBox]
 pub fn Vp08Box::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn Vp08Box::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn Vp08Box::equal(Self, Self) -> Bool
-pub fn Vp08Box::hash(Self) -> Int
+pub fn Vp08Box::hash(Self) -> Int32
 pub fn Vp08Box::hash_combine(Self, Hasher) -> Unit
 pub fn Vp08Box::is_unknown_box(Self) -> Bool
 pub fn Vp08Box::new(VisualSampleEntryFields, VpccBox, Array[UnknownBox]) -> Self
@@ -1902,17 +1982,18 @@ pub impl @box.BaseBox for Vp08Box
 pub impl @bytes.Decode for Vp08Box
 pub impl @bytes.Encode for Vp08Box
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct Vp09Box {
   visual : VisualSampleEntryFields
   vpcc_box : VpccBox
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn Vp09Box::box_type(Self) -> @bytes.BoxType
 pub fn Vp09Box::children(Self) -> Array[&@box.BaseBox]
 pub fn Vp09Box::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn Vp09Box::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn Vp09Box::equal(Self, Self) -> Bool
-pub fn Vp09Box::hash(Self) -> Int
+pub fn Vp09Box::hash(Self) -> Int32
 pub fn Vp09Box::hash_combine(Self, Hasher) -> Unit
 pub fn Vp09Box::is_unknown_box(Self) -> Bool
 pub fn Vp09Box::new(VisualSampleEntryFields, VpccBox, Array[UnknownBox]) -> Self
@@ -1922,28 +2003,29 @@ pub impl @box.BaseBox for Vp09Box
 pub impl @bytes.Decode for Vp09Box
 pub impl @bytes.Encode for Vp09Box
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct VpccBox {
-  profile : UInt
-  level : UInt
+  profile : UInt32
+  level : UInt32
   bit_depth : @bytes.Uint
   chroma_subsampling : @bytes.Uint
   video_full_range_flag : @bytes.Uint
-  colour_primaries : UInt
-  transfer_characteristics : UInt
-  matrix_coefficients : UInt
+  colour_primaries : UInt32
+  transfer_characteristics : UInt32
+  matrix_coefficients : UInt32
   codec_initialization_data : Bytes
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn VpccBox::box_type(Self) -> @bytes.BoxType
 pub fn VpccBox::children(Self) -> Array[&@box.BaseBox]
 pub fn VpccBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn VpccBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn VpccBox::equal(Self, Self) -> Bool
 pub fn VpccBox::full_box_flags(Self) -> @box.FullBoxFlags
-pub fn VpccBox::full_box_version(Self) -> UInt
-pub fn VpccBox::hash(Self) -> Int
+pub fn VpccBox::full_box_version(Self) -> UInt32
+pub fn VpccBox::hash(Self) -> Int32
 pub fn VpccBox::hash_combine(Self, Hasher) -> Unit
 pub fn VpccBox::is_unknown_box(Self) -> Bool
-pub fn VpccBox::new(UInt, UInt, @bytes.Uint, @bytes.Uint, @bytes.Uint, UInt, UInt, UInt, Bytes) -> Self
+pub fn VpccBox::new(UInt32, UInt32, @bytes.Uint, @bytes.Uint, @bytes.Uint, UInt32, UInt32, UInt32, Bytes) -> Self
 pub fn VpccBox::not_equal(Self, Self) -> Bool
 pub fn VpccBox::to_repr(Self) -> @debug.Repr
 pub impl @box.BaseBox for VpccBox
@@ -1951,15 +2033,16 @@ pub impl @box.FullBox for VpccBox
 pub impl @bytes.Decode for VpccBox
 pub impl @bytes.Encode for VpccBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct VttCBox {
   config : String
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn VttCBox::box_type(Self) -> @bytes.BoxType
 pub fn VttCBox::children(Self) -> Array[&@box.BaseBox]
 pub fn VttCBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn VttCBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn VttCBox::equal(Self, Self) -> Bool
-pub fn VttCBox::hash(Self) -> Int
+pub fn VttCBox::hash(Self) -> Int32
 pub fn VttCBox::hash_combine(Self, Hasher) -> Unit
 pub fn VttCBox::is_unknown_box(Self) -> Bool
 pub fn VttCBox::new(String) -> Self
@@ -1969,17 +2052,18 @@ pub impl @box.BaseBox for VttCBox
 pub impl @bytes.Decode for VttCBox
 pub impl @bytes.Encode for VttCBox
 
+#derive(Eq, Hash, @debug.Debug)
 pub struct WvttBox {
   data_reference_index : @bytes.NonZeroU16
   vttc_box : VttCBox
   unknown_boxes : Array[UnknownBox]
-} derive(Eq, Hash, @debug.Debug)
+}
 pub fn WvttBox::box_type(Self) -> @bytes.BoxType
 pub fn WvttBox::children(Self) -> Array[&@box.BaseBox]
 pub fn WvttBox::decode(@bytes.ReadCursor) -> Self raise @bytes.Mp4Error
 pub fn WvttBox::encode(Self, @bytes.WriteCursor) -> Unit raise @bytes.Mp4Error
 pub fn WvttBox::equal(Self, Self) -> Bool
-pub fn WvttBox::hash(Self) -> Int
+pub fn WvttBox::hash(Self) -> Int32
 pub fn WvttBox::hash_combine(Self, Hasher) -> Unit
 pub fn WvttBox::is_unknown_box(Self) -> Bool
 pub fn WvttBox::new(@bytes.NonZeroU16, VttCBox, Array[UnknownBox]) -> Self

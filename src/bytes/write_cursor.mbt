@@ -151,13 +151,13 @@ pub fn WriteCursor::write_fixed_16_16_unsigned(
 ///|
 /// FourCC の 4 バイトを書く。
 pub fn WriteCursor::write_fourcc(self : WriteCursor, value : FourCC) -> Unit {
-  self.buffer.write_bytes(value.as_bytes())
+  self.buffer.write_bytesview(value.as_bytes())
 }
 
 ///|
 /// バイト列をそのまま書く。
 pub fn WriteCursor::write_bytes(self : WriteCursor, value : Bytes) -> Unit {
-  self.buffer.write_bytes(value)
+  self.buffer.write_bytesview(value)
 }
 
 ///|
@@ -166,5 +166,5 @@ pub fn WriteCursor::write_bytes_view(
   self : WriteCursor,
   value : BytesView,
 ) -> Unit {
-  self.buffer.write_bytes(value)
+  self.buffer.write_bytesview(value)
 }

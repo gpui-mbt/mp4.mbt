@@ -16,6 +16,7 @@
 ///   inspect(box.payload.length(), content="2")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct UnknownBox {
   /// ボックス種別
   box_type : @bytes.BoxType
@@ -23,7 +24,7 @@ pub struct UnknownBox {
   box_size : @box.BoxSize
   /// ペイロード
   payload : Bytes
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend UnknownBox with Eq::{equal, not_equal}

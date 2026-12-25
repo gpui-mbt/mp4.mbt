@@ -16,7 +16,7 @@ priv enum Fmp4Phase {
   ReadMediaSegment(
     moof_offset~ : Int32,
     segment_size~ : Int32,
-    next_offset~ : Int32
+    next_offset~ : Int32,
   )
   EndOfFile
 }
@@ -49,14 +49,14 @@ priv struct Fmp4PendingSample {
 /// `required_input()` が要求する範囲を読み、`handle_input()` へ渡す。
 /// `tracks()` で初期化後のトラック情報を取得し、`next_sample()` でサンプルを
 /// 取り出す。取り出せるサンプルが残っている間は `handle_input()` を呼ばないこと。
-pub struct Fmp4FileDemuxer {
-  priv mut phase : Fmp4Phase
-  priv inner : Fmp4SegmentDemuxer
-  priv mut track_infos : Array[TrackInfo]
-  priv mut track_runtimes : Array[Fmp4TrackRuntime]
-  priv mut pending : Array[Fmp4PendingSample]
-  priv mut pending_index : Int32
-  priv mut handle_input_error : DemuxError?
+struct Fmp4FileDemuxer {
+  mut phase : Fmp4Phase
+  inner : Fmp4SegmentDemuxer
+  mut track_infos : Array[TrackInfo]
+  mut track_runtimes : Array[Fmp4TrackRuntime]
+  mut pending : Array[Fmp4PendingSample]
+  mut pending_index : Int32
+  mut handle_input_error : DemuxError?
 }
 
 ///|

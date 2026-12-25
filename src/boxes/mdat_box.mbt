@@ -20,12 +20,13 @@
 ///   inspect(box.data_size, content="4")
 /// }
 /// ```
+#derive(Eq, Debug)
 pub struct MdatBox {
   /// ペイロード先頭のファイル内位置（ヘッダー直後）
   data_offset : UInt64
   /// ペイロード長
   data_size : UInt64
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend MdatBox with Eq::{equal, not_equal}

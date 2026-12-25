@@ -4,7 +4,6 @@ import {
   "gpui-mbt/mp4/fuzz" @fuzzlib,
   "moonbitlang/core/env",
   "moonbitlang/core/string",
-  "moonbitlang/async",
   "moonbitlang/async/fs",
 }
 

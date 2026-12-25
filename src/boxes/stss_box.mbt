@@ -17,10 +17,11 @@
 ///   inspect(decoded.sample_numbers[1].get(), content="3")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct StssBox {
   /// 同期サンプル（キーフレーム）のサンプル番号列（1 始まり）
   sample_numbers : Array[@bytes.NonZeroU32]
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend StssBox with Eq::{equal, not_equal}

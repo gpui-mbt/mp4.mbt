@@ -4,10 +4,11 @@
 /// 上流 `FixedPointNumber<I, F>` の integer/fraction を 1 つの型に統合したもの。
 /// ビット幅（例: `i16.u16` の 16.16、`i8.u8` の 8.8）は読み書きする API
 /// （[`ReadCursor::read_fixed_16_16`] など）が決める。
+#derive(Eq, Hash, Debug)
 pub struct FixedPointNumber {
   integer : Int32
   fraction : UInt32
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend FixedPointNumber with Eq::{equal, not_equal}

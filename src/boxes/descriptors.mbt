@@ -82,6 +82,7 @@ fn check_descriptor_tag(
 /// [ISO_IEC_14496-1] ES_Descriptor class。上流 `EsDescriptor` に対応する。
 ///
 /// `esds` ボックス（[`EsdsBox`]）のペイロードとして decode/encode する。
+#derive(Eq, Hash, Debug)
 pub struct EsDescriptor {
   /// ElementaryStream の識別子（0 は予約。実質的な最小値は
   /// [`EsDescriptor::min_es_id`]）
@@ -98,7 +99,7 @@ pub struct EsDescriptor {
   dec_config_descr : DecoderConfigDescriptor
   /// このストリームの Sync Layer 設定
   sl_config_descr : SlConfigDescriptor
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend EsDescriptor with Eq::{equal, not_equal}
@@ -252,6 +253,7 @@ pub extend EsDescriptor with @bytes.Encode::{encode}
 ///|
 /// [ISO_IEC_14496-1] DecoderConfigDescriptor class。
 /// 上流 `DecoderConfigDescriptor` に対応する。
+#derive(Eq, Hash, Debug)
 pub struct DecoderConfigDescriptor {
   /// オブジェクトタイプ識別子（例: AAC は
   /// [`DecoderConfigDescriptor::object_type_indication_audio_iso_iec_14496_3`]）
@@ -270,7 +272,7 @@ pub struct DecoderConfigDescriptor {
   avg_bitrate : UInt32
   /// コーデック固有のデコーダー情報（AAC の AudioSpecificConfig 等）
   dec_specific_info : DecoderSpecificInfo?
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend DecoderConfigDescriptor with Eq::{equal, not_equal}
@@ -398,10 +400,11 @@ pub extend DecoderConfigDescriptor with @bytes.Encode::{encode}
 /// [ISO_IEC_14496-1] DecoderSpecificInfo class。上流 `DecoderSpecificInfo` に
 /// 対応する。コーデック固有のデコーダー情報（AAC の AudioSpecificConfig 等）
 /// を生バイト列として保持する。
+#derive(Eq, Hash, Debug)
 pub struct DecoderSpecificInfo {
   /// コーデック固有のバイト列
   payload : Bytes
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend DecoderSpecificInfo with Eq::{equal, not_equal}
@@ -453,7 +456,8 @@ pub extend DecoderSpecificInfo with @bytes.Encode::{encode}
 ///|
 /// [ISO_IEC_14496-1] SLConfigDescriptor class。上流 `SlConfigDescriptor` に
 /// 対応する（`predefined == 2` の形だけを受理する）。
-pub struct SlConfigDescriptor {} derive(Eq, Hash, Debug)
+#derive(Eq, Hash, Debug)
+pub struct SlConfigDescriptor {}
 
 ///|
 pub extend SlConfigDescriptor with Eq::{equal, not_equal}

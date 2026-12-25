@@ -23,9 +23,10 @@ pub(all) suberror FourCCError {
 ///   inspect(ftyp.as_bytes().length(), content="4")
 /// }
 /// ```
+#derive(Eq, Hash, Debug)
 pub struct FourCC {
   bytes : Bytes
-} derive(Eq, Hash, Debug)
+}
 
 ///|
 pub extend FourCC with Eq::{equal, not_equal}
