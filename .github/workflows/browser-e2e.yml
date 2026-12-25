@@ -25,7 +25,7 @@ jobs:
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Install Playwright (Chromium)
@@ -34,7 +34,7 @@ jobs:
           npm install playwright --no-audit --no-fund
           npx playwright install --with-deps chromium
       - name: Cache cargo for the Rust/WASM diff oracle
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/registry
@@ -49,7 +49,7 @@ jobs:
         run: PLAYWRIGHT_PATH="$PWD" node web/e2e/transcode.mjs
       - name: Upload E2E artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: browser-e2e
           path: |
